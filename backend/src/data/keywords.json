@@ -1,4 +1,49 @@
-
 {
-  "this is the json file": "test"
+  "intents": [
+    {
+      "id": "greeting",
+      "keywords": [
+        "hello",
+        "hi",
+        "hii",
+        "hiii",
+        "good morning",
+        "good evening",
+        "sup",
+        "hallo",
+        "servus",
+        "hey",
+        "good day",
+        "whats up",
+        "wassup",
+        "wsg",
+        "whats good"
+      ],
+      "response": "Welcome ! Are you an existing student at THD or do you plan to apply here in the future?"
+    },
+    {
+      "id": "not_student",
+      "keywords": [
+        "apply",
+        "new",
+        "apply here"
+      ],
+      "response": [
+        "Sure! I'm glad that you have THD in your sights.",
+        "What language do you prefer to learn in?",
+        "English or German?"
+      ]
+    },
+    {
+      "id": "english",
+      "keywords": [
+        "english",
+        "englisch"
+      ],
+      "response": [
+        "Gotcha! Are you looking for a Bachelor's degree course, or a Master's degree?",
+        "Just type 'English Bachelor' or 'English Master' "
+      ]
+    }
+  ]
 }
