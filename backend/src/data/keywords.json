@@ -60,6 +60,27 @@
         "Or would you like to know more about the job market first?"
       ]
 
+    },
+    {
+      "id": "english_masters",
+      "keywords": ["english masters","english masters","english masters degree"],
+      "response": [
+        "Alright. Here are the Master's Courses offered in English:",
+        "Applied CS",
+        "AI and Data Science",
+        "Automative Software Engineering",
+        "Digital Health",
+        "Electrical Engineering and IT",
+        "Global Public Health",
+        "Healthy and Sustainable Buildings",
+        "Quantum Computing",
+        "International Tourism Development",
+        "Life Science Informatics",
+        "Mechatronic",
+        "Now, would you like me to walk you through the application process first?",
+        "Or would you like to know more about the job market first?"
+      ]
+
     }
   ]
 }
