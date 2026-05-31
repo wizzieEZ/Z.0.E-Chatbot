@@ -81,6 +81,16 @@
         "Or would you like to know more about the job market first?"
       ]
 
+    },
+    {
+      "id": "german",
+      "keywords": [
+        "german" , "deutsch"
+      ],
+      "response": [
+        "Gotcha! Are you looking for a Bachelor's degree course, or a Master's degree?",
+        "Just type 'German Bachelor' or 'German Master' "
+      ]
     }
   ]
 }
