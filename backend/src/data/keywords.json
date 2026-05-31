@@ -44,6 +44,22 @@
         "Gotcha! Are you looking for a Bachelor's degree course, or a Master's degree?",
         "Just type 'English Bachelor' or 'English Master' "
       ]
+    },
+    {
+      "id": "english_bachelor",
+      "keywords" : ["english bachelor","english bachelors","english bachelors degree" ],
+      "response": [
+        "Alright. Here are the Bachelor's Courses offered in English :",
+        "Artificial Intelligence",
+        "Energy Systems Engineering",
+        "Health Informatics",
+        "International Management",
+        "Health and Medical Tourism",
+        "I hope you've found something that interests you.",
+        "Now, would you like me to walk you through the application process first?",
+        "Or would you like to know more about the job market first?"
+      ]
+
     }
   ]
 }
