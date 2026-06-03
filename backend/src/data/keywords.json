@@ -91,6 +91,56 @@
         "Gotcha! Are you looking for a Bachelor's degree course, or a Master's degree?",
         "Just type 'German Bachelor' or 'German Master' "
       ]
+    },
+    {
+      "id": "german_bachelor",
+      "keywords": [
+
+        "german bachelors", "german bachelor" , "deutsch bachelor"
+      ],
+      "response":[
+        "Alright. Here are the Bachelor's courses offered in German:",
+        "Angewandte Informatik",
+        "Angewandte Sportwissenschaften",
+        "Angewandte Wirtschaftspsychologie",
+        "Außerklinische Akut- und Notfallversorgung",
+        "Bauingenieurwesen",
+        "Betriebswirtschaft",
+        "Bioinformatik",
+        "Building Products and Processes",
+        "Business Administration and Service Management",
+        "Cyber Security",
+        "Digitale Biomedizin",
+        "Elektro- und Informationstechnik",
+        "Elektromobilität, autonomes Fahren und mobile Robotik",
+        "Elektronik für Künstliche Intelligenz",
+        "Engineering Nachhaltiger Systeme",
+        "Ergotherapie",
+        "Künstliche Intelligenz",
+        "Management im Gesundheits-, Sozial- und Rettungswesen",
+        "Management im Rettungswesen",
+        "Management von Inklusion und Teilhabe",
+        "Maschinenbau",
+        "Mechatronik",
+        "Mechatronik und Projektmanagement für Digitale Produktion",
+        "Medientechnik",
+        "Pflege",
+        "Physician Assistant",
+        "Physiotherapie mit Schwerpunkt Bewegungswissenschaft",
+        "Projektmanagement im Bauingenieurwesen",
+        "Ressourceneffiziente Produktentwicklung / Circular Engineering",
+        "Software-Design",
+        "Soziale Arbeit",
+        "Technische Physik",
+        "Technisches Design",
+        "Tourismusmanagement",
+        "Umweltingenieurwesen",
+        "Volkswirtschaftslehre",
+        "Wirtschaftsinformatik",
+        "Wirtschaftsingenieurwesen",
+        "Now, would you like me to walk you through the application process first?",
+        "Or would you like to know more about the job market first?"
+      ]
     }
   ]
 }
