@@ -1,4 +1,25 @@
 {
+  "metadata":{
+  "topic": "THD-helper"
+  },
+  "fallbacks": {
+    "soft":{
+      "id": "soft_fallback",
+      "response": [
+        "Sorry , I am unable to understand what you just said.",
+        "Could you please rephrase?"
+      ]
+    },
+    "hard": {
+      "id": "hard_fallback",
+      "response": [
+        "I am still unable to understand your response.",
+        "Let's start over from the beginning."
+      ]
+    }
+
+
+  },
   "intents": [
     {
       "id": "greeting",
@@ -99,7 +120,7 @@
         "german bachelors", "german bachelor" , "deutsch bachelor"
       ],
       "response":[
-        "Alright. Here are the Bachelor's courses offered in German:",
+        "Alright. Here are some of the  Bachelor's courses offered in German:",
         "Angewandte Informatik",
         "Angewandte Sportwissenschaften",
         "Angewandte Wirtschaftspsychologie",
@@ -117,29 +138,9 @@
         "Engineering Nachhaltiger Systeme",
         "Ergotherapie",
         "Künstliche Intelligenz",
-        "Management im Gesundheits-, Sozial- und Rettungswesen",
-        "Management im Rettungswesen",
-        "Management von Inklusion und Teilhabe",
-        "Maschinenbau",
-        "Mechatronik",
-        "Mechatronik und Projektmanagement für Digitale Produktion",
-        "Medientechnik",
-        "Pflege",
-        "Physician Assistant",
-        "Physiotherapie mit Schwerpunkt Bewegungswissenschaft",
-        "Projektmanagement im Bauingenieurwesen",
-        "Ressourceneffiziente Produktentwicklung / Circular Engineering",
-        "Software-Design",
-        "Soziale Arbeit",
-        "Technische Physik",
-        "Technisches Design",
-        "Tourismusmanagement",
-        "Umweltingenieurwesen",
-        "Volkswirtschaftslehre",
-        "Wirtschaftsinformatik",
-        "Wirtschaftsingenieurwesen",
-        "Now, would you like me to walk you through the application process first?",
-        "Or would you like to know more about the job market first?"
+        "Management im Gesundheits-, Sozial- und Rettungswesen"
+
+
       ]
     }
   ]
