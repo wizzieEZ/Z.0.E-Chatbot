@@ -14,7 +14,8 @@
       "id": "hard_fallback",
       "response": [
         "I am still unable to understand your response.",
-        "Let's start over from the beginning."
+        "Let's start over from the beginning.",
+        "Welcome ! Are you an existing student at THD or do you plan to apply here in the future?"
       ]
     }
 
@@ -23,6 +24,7 @@
   "intents": [
     {
       "id": "greeting",
+      "stage": "start",
       "keywords": [
         "hello",
         "hi",
@@ -40,10 +42,12 @@
         "wsg",
         "whats good"
       ],
-      "response": "Welcome ! Are you an existing student at THD or do you plan to apply here in the future?"
+      "response": ["Welcome ! Are you an existing student at THD or do you plan to apply here in the future?"],
+      "options": ["student,not_student"]
     },
     {
       "id": "not_student",
+      "stage": "user_type",
       "keywords": [
         "apply",
         "new",
@@ -53,10 +57,14 @@
         "Sure! I'm glad that you have THD in your sights.",
         "What language do you prefer to learn in?",
         "English or German?"
-      ]
+      ],
+      "context_updates": {
+        "user_type": "prospective"
+      }
     },
     {
       "id": "english",
+      "stage": "language",
       "keywords": [
         "english",
         "englisch"
@@ -64,13 +72,21 @@
       "response": [
         "Gotcha! Are you looking for a Bachelor's degree course, or a Master's degree?",
         "Just type 'English Bachelor' or 'English Master' "
-      ]
+      ],
+      "context_updates": {
+        "language": "english"
+      }
     },
     {
       "id": "english_bachelor",
-      "keywords" : ["english bachelor","english bachelors","english bachelors degree" ],
+      "stage": "degree",
+      "keywords": [
+        "english bachelor",
+        "english bachelors",
+        "english bachelors degree"
+      ],
       "response": [
-        "Alright. Here are the Bachelor's Courses offered in English :",
+        "Alright. Here are some of the Bachelor's Courses offered in English :",
         "Artificial Intelligence",
         "Energy Systems Engineering",
         "Health Informatics",
@@ -79,11 +95,15 @@
         "I hope you've found something that interests you.",
         "Now, would you like me to walk you through the application process first?",
         "Or would you like to know more about the job market first?"
-      ]
-
+      ],
+      "context_updates": {
+        "language": "english",
+        "degree": "bachelor"
+      }
     },
     {
       "id": "english_masters",
+      "stage": "degree",
       "keywords": ["english masters","english masters","english masters degree"],
       "response": [
         "Alright. Here are the Master's Courses offered in English:",
@@ -100,21 +120,32 @@
         "Mechatronic",
         "Now, would you like me to walk you through the application process first?",
         "Or would you like to know more about the job market first?"
-      ]
+      ],
+      "context_updates": {
+        "language": "english",
+        "degree": "master"
+      }
+
 
     },
     {
       "id": "german",
+      "stage": "language",
       "keywords": [
         "german" , "deutsch"
       ],
       "response": [
         "Gotcha! Are you looking for a Bachelor's degree course, or a Master's degree?",
         "Just type 'German Bachelor' or 'German Master' "
-      ]
+      ],
+      "context_updates": {
+        "language": "german"
+      }
+
     },
     {
       "id": "german_bachelor",
+      "stage": "degree",
       "keywords": [
 
         "german bachelors", "german bachelor" , "deutsch bachelor"
@@ -139,9 +170,11 @@
         "Ergotherapie",
         "Künstliche Intelligenz",
         "Management im Gesundheits-, Sozial- und Rettungswesen"
-
-
-      ]
+      ],
+      "context_updates": {
+        "language": "german",
+        "degree": "bachelor"
+      }
     }
   ]
 }
