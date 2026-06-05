@@ -18,29 +18,13 @@
         "Welcome ! Are you an existing student at THD or do you plan to apply here in the future?"
       ]
     }
-
-
   },
   "intents": [
     {
       "id": "greeting",
       "stage": "start",
       "keywords": [
-        "hello",
-        "hi",
-        "hii",
-        "hiii",
-        "good morning",
-        "good evening",
-        "sup",
-        "hallo",
-        "servus",
-        "hey",
-        "good day",
-        "whats up",
-        "wassup",
-        "wsg",
-        "whats good"
+        "hello", "hi", "good morning", "good evening", "sup", "hallo", "servus", "hey", "good day"
       ],
       "response": ["Welcome ! Are you an existing student at THD or do you plan to apply here in the future?"],
       "options": ["student,not_student"]
@@ -58,6 +42,7 @@
         "What language do you prefer to learn in?",
         "English or German?"
       ],
+      "options": ["english","german"],
       "context_updates": {
         "user_type": "prospective"
       }
@@ -73,6 +58,7 @@
         "Gotcha! Are you looking for a Bachelor's degree course, or a Master's degree?",
         "Just type 'English Bachelor' or 'English Master' "
       ],
+      "options": ["english_bachelor","english_master"],
       "context_updates": {
         "language": "english"
       }
@@ -93,18 +79,18 @@
         "International Management",
         "Health and Medical Tourism",
         "I hope you've found something that interests you.",
-        "Now, would you like me to walk you through the application process first?",
-        "Or would you like to know more about the job market first?"
+        "Now, would you like me to walk you through the application process, the job market, or housing information next? "
       ],
+      "options": ["job_market", "application", "housing"],
       "context_updates": {
         "language": "english",
         "degree": "bachelor"
       }
     },
     {
-      "id": "english_masters",
+      "id": "english_master",
       "stage": "degree",
-      "keywords": ["english masters","english masters","english masters degree"],
+      "keywords": ["english master","english masters","english master degree"],
       "response": [
         "Alright. Here are the Master's Courses offered in English:",
         "Applied CS",
@@ -117,16 +103,15 @@
         "Quantum Computing",
         "International Tourism Development",
         "Life Science Informatics",
-        "Mechatronic",
-        "Now, would you like me to walk you through the application process first?",
-        "Or would you like to know more about the job market first?"
+        "Mechatronics",
+        "I hope you've found something that interests you.",
+        "Now, would you like me to walk you through the application process, the job market, or housing information next? "
       ],
+      "options": ["job_market", "application", "housing"],
       "context_updates": {
         "language": "english",
         "degree": "master"
       }
-
-
     },
     {
       "id": "german",
@@ -138,6 +123,7 @@
         "Gotcha! Are you looking for a Bachelor's degree course, or a Master's degree?",
         "Just type 'German Bachelor' or 'German Master' "
       ],
+      "options": ["german_bachelor","german_master"],
       "context_updates": {
         "language": "german"
       }
@@ -161,16 +147,11 @@
         "Bioinformatik",
         "Building Products and Processes",
         "Business Administration and Service Management",
-        "Cyber Security",
-        "Digitale Biomedizin",
-        "Elektro- und Informationstechnik",
-        "Elektromobilität, autonomes Fahren und mobile Robotik",
-        "Elektronik für Künstliche Intelligenz",
-        "Engineering Nachhaltiger Systeme",
-        "Ergotherapie",
-        "Künstliche Intelligenz",
-        "Management im Gesundheits-, Sozial- und Rettungswesen"
+        "Management im Gesundheits-, Sozial- und Rettungswesen",
+        "I hope you've found something that interests you.",
+        "Now, would you like me to walk you through the application process, the job market, or housing information next? "
       ],
+      "options": ["job_market", "application", "housing"],
       "context_updates": {
         "language": "german",
         "degree": "bachelor"
