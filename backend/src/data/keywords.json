@@ -156,6 +156,39 @@
         "language": "german",
         "degree": "bachelor"
       }
+    },
+    {
+      "id": "german_master",
+      "stage": "degree",
+      "keywords": [
+        "german masters",
+        "deutsch masters",
+        "german master"
+      ],
+      "response": [
+        "alright. Here are some of the Master's courses offered in German:",
+        "Angewandte Informatik / Infotronik",
+        "Angewandte Sportwissenschaften mit Schwerpunkt interprofessionelle Betreuung im Sport",
+        "Automotive Software Engineering",
+        "Bau- und Umweltingenieurwesen",
+        "Digital Business",
+        "Digital Business Psychology",
+        "Digital Health",
+        "Elektromobilität",
+        "Gründungsorientierte Spiele Entwicklung",
+        "I hope you've found something that interests you.",
+        "Now, would you like me to walk you through the application process, the job market, or housing information next? "
+      ],
+      "options": [
+        "job_market",
+        "application",
+        "housing"
+      ],
+      "context_updates": {
+        "language": "german",
+        "degree": "master"
+      }
     }
+
   ]
-}
+  }
