@@ -194,8 +194,8 @@
       "stage": "topic",
       "keywords": ["application", "application process"],
       "response": [
-        "Sure! The application process is very straightforward",
-        "Would you like to know more about the documents, deadlines or language_requirements?"
+        "Sure! The application process is pretty straightforward.",
+        "Would you like to learn more about the documents, deadlines or language requirements?"
       ],
       "options": ["documents", "deadlines", "language_requirements"]
     },
@@ -208,10 +208,24 @@
       "response": [
         "Alright! Here are some typical list of documents required:",
         "University entrance qualification, passport or ID, passport photo, CV, and optionally, internship proof.",
-        "Now, would you like to know about application deadline, language requirements or do you have another question?"
+        "Now, would you like to learn more about the application deadline, language requirements, or do you have another question?"
       ],
       "options": ["deadline","language_requirements","another_question"]
 
+    },
+    {
+      "id": "deadline",
+      "stage": "application_subtopic",
+      "keywords": [
+        "deadline","deadlines","application deadline"
+      ],
+      "response": [
+        "Application deadlines depend on which semester you want to apply.",
+        "In general for the winter semester, the application period is 15th of April to 15th of July.",
+        "For the summer semester, the application period is 1st of October to 15th of January.",
+        "Would you like to be informed of the language requirements or do you have another question?"
+      ],
+      "options": ["language_requirements","another_question"]
     }
   ]
 }
