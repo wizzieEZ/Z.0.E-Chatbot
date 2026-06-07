@@ -198,6 +198,20 @@
         "Would you like to know more about the documents, deadlines or language_requirements?"
       ],
       "options": ["documents", "deadlines", "language_requirements"]
+    },
+    {
+      "id": "documents",
+      "stage": "application_subtopic",
+      "keywords": [
+        "documents", "docs", "document"
+      ],
+      "response": [
+        "Alright! Here are some typical list of documents required:",
+        "University entrance qualification, passport or ID, passport photo, CV, and optionally, internship proof.",
+        "Now, would you like to know about application deadline, language requirements or do you have another question?"
+      ],
+      "options": ["deadline","language_requirements","another_question"]
+
     }
   ]
 }
