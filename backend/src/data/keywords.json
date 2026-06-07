@@ -226,6 +226,18 @@
         "Would you like to be informed of the language requirements or do you have another question?"
       ],
       "options": ["language_requirements","another_question"]
+    },
+    {
+      "id": "language_requirements",
+      "stage": "application_subtopic",
+      "keywords": ["language","language requirement","language requirements"],
+      "response": [
+        "For English programs the minimum level of proficiency is B2 which corresponds to IELTS 6+ .",
+        "For German programs the minimum level of proficiency is B2 which corresponds to Goethe B2.",
+        "Would you like to ask another question?"
+      ],
+      "options": ["another_question"]
+
     }
   ]
 }
