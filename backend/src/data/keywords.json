@@ -188,7 +188,16 @@
         "language": "german",
         "degree": "master"
       }
+    },
+    {
+      "id": "application_process",
+      "stage": "topic",
+      "keywords": ["application", "application process"],
+      "response": [
+        "Sure! The application process is very straightforward",
+        "Would you like to know more about the documents, deadlines or language_requirements?"
+      ],
+      "options": ["documents", "deadlines", "language_requirements"]
     }
-
   ]
-  }
+}
