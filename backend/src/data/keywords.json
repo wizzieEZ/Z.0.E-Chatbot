@@ -290,5 +290,17 @@
       "options": ["student_accommodation", "private_accommodation"],
       "next_stage": "housing_subtopic"
     },
+    {
+      "id": "student_accommodation",
+      "stage": "housing_subtopic",
+      "keywords": ["student housing" , "student accommodation"],
+      "response":[
+        "Here are some of the student housing options in Deggendorf:",
+        "Wohnheim Bahnhofstraße, Wohnheim Finkenhof (Detterstraße, Untere Himmelreichstraße, Frauenstraße (Finkenhof).",
+        "Would you like to view their rents or do you want to ask another question?"
+      ],
+      "options": ["another_question","rent"],
+      "next_stage": "housing_subtopic"
+    },
   ]
 }
