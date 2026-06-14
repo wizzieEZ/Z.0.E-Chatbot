@@ -234,7 +234,22 @@
       ],
       "options": ["another_question"],
       "next_stage": "topic"
-
+    },
+    {
+      "id": "job_market",
+      "keywords": ["job", "jobs", "job market"],
+      "stage":"topic",
+      "response": [
+        "You got it! So in Deggendorf, the unemployment rate is about 4%.",
+        "Your opportunities depend on the industry you'd wanna get into and your current qualifications.",
+        "Lower Bavaria's dominated by small & medium-sized enterprises: particularly in manufacturing, automotive supply and engineering. (Full-time job)",
+        "THD also frequently hires for research, academic and administrative roles, and is one of the more international environments in the city.",
+        "Though there is one factor you need to be aware of which is the language barrier. English-only professional jobs are very rare.",
+        "Unskilled english jobs are SUPER competitive too.",
+        "Would you like to know how the university can help you, or view a list of job portals?"
+      ],
+      "options": ["university_help","job_portal"],
+      "next_stage" : "job_market_subtopic"
     }
   ]
 }
