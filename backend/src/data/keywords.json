@@ -206,7 +206,6 @@
       ],
       "options": ["deadline","language_requirements"],
       "next_stage": "application_subtopic"
-
     },
     {
       "id": "deadline",
@@ -249,6 +248,19 @@
         "Would you like to know how the university can help you, or view a list of job portals?"
       ],
       "options": ["university_help","job_portal"],
+      "next_stage" : "job_market_subtopic"
+    },
+    {
+      "id":"university_help",
+      "stage": "job_market_subtopic",
+      "keywords": ["help","uni help","university","university help" ],
+      "response": [
+        "Here is how the university can help you:",
+        "You have a better chance by being active in the university. Choices there include HiWi(Student Assistant) for the university or Werkstudent for local companies.",
+        "There's also a Career Service that hosts an annual 'Firstcontact' job fair, weekly career talks, and offers resume-checking services to help students adapt to German application standards.",
+        "Now that that's over, wanna check out the job portals, or do you have another question?"
+      ],
+      "options": ["job_portal","another_question"],
       "next_stage" : "job_market_subtopic"
     }
   ]
