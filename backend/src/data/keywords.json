@@ -302,5 +302,17 @@
       "options": ["another_question","rent"],
       "next_stage": "housing_subtopic"
     },
+    {
+      "id": "private_accommodation",
+      "stage": "housing_subtopic",
+      "keywords": ["private accommodation" , "private housing" , "private"],
+      "response": [
+        "Here are some of the private housing options in Deggendorf",
+        "Studentenpark 1, Studentenpark 2, Students @ Schachinger Gärten, ERL Immobiliengruppe, Deggendorfer Studentenviertel (DSV), Wagner Wohnbau.",
+        "Would you like to view their rents or do you want to ask another question?"
+      ],
+      "options": ["another_question","rent"],
+      "next_topic": "housing_subtopic"
+    },
   ]
 }
