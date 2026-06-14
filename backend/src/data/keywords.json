@@ -26,26 +26,13 @@
       "keywords": [
         "hello", "hi", "good morning", "good evening", "sup", "hallo", "servus", "hey", "good day"
       ],
-      "response": ["Welcome ! Are you an existing student at THD or do you plan to apply here in the future?"],
-      "options": ["student,not_student"]
-    },
-    {
-      "id": "not_student",
-      "stage": "user_type",
-      "keywords": [
-        "apply",
-        "new",
-        "apply here"
-      ],
       "response": [
-        "Sure! I'm glad that you have THD in your sights.",
-        "What language do you prefer to learn in?",
-        "English or German?"
-      ],
-      "options": ["english","german"],
-      "context_updates": {
-        "user_type": "prospective"
-      }
+        "Welcome! I’m glad you have THD in your sights.",
+        "Right now, I’m wired to aid people applying to be students.",
+        "What is your preferred language to learn in – ‘English’ or ‘German’?"],
+      "options": ["german, english"],
+      "next_stage":"language"
+
     },
     {
       "id": "english",
@@ -61,7 +48,8 @@
       "options": ["english_bachelor","english_master"],
       "context_updates": {
         "language": "english"
-      }
+      },
+      "next_stage": "degree"
     },
     {
       "id": "english_bachelor",
@@ -85,7 +73,8 @@
       "context_updates": {
         "language": "english",
         "degree": "bachelor"
-      }
+      },
+      "next_stage": "topic"
     },
     {
       "id": "english_master",
@@ -111,7 +100,8 @@
       "context_updates": {
         "language": "english",
         "degree": "master"
-      }
+      },
+      "next_stage": "topic"
     },
     {
       "id": "german",
@@ -126,7 +116,8 @@
       "options": ["german_bachelor","german_master"],
       "context_updates": {
         "language": "german"
-      }
+      },
+      "next_stage": "degree"
 
     },
     {
@@ -155,7 +146,8 @@
       "context_updates": {
         "language": "german",
         "degree": "bachelor"
-      }
+      },
+      "next_stage": "topic"
     },
     {
       "id": "german_master",
@@ -187,7 +179,8 @@
       "context_updates": {
         "language": "german",
         "degree": "master"
-      }
+      },
+      "next-stage" : "topic"
     },
     {
       "id": "application_process",
@@ -197,7 +190,8 @@
         "Sure! The application process is pretty straightforward.",
         "Would you like to learn more about the documents, deadlines or language requirements?"
       ],
-      "options": ["documents", "deadlines", "language_requirements"]
+      "options": ["documents", "deadlines", "language_requirements"],
+      "next_stage": "application_subtopic"
     },
     {
       "id": "documents",
@@ -208,9 +202,10 @@
       "response": [
         "Alright! Here are some typical list of documents required:",
         "University entrance qualification, passport or ID, passport photo, CV, and optionally, internship proof.",
-        "Now, would you like to learn more about the application deadline, language requirements, or do you have another question?"
+        "Now, would you like to learn more about the application deadline, language requirements"
       ],
-      "options": ["deadline","language_requirements","another_question"]
+      "options": ["deadline","language_requirements"],
+      "next_stage": "application_subtopic"
 
     },
     {
@@ -225,7 +220,8 @@
         "For the summer semester, the application period is 1st of October to 15th of January.",
         "Would you like to be informed of the language requirements or do you have another question?"
       ],
-      "options": ["language_requirements","another_question"]
+      "options": ["language_requirements","another_question"],
+      "next_stage": "application_subtopic"
     },
     {
       "id": "language_requirements",
@@ -236,7 +232,8 @@
         "For German programs the minimum level of proficiency is B2 which corresponds to Goethe B2.",
         "Would you like to ask another question?"
       ],
-      "options": ["another_question"]
+      "options": ["another_question"],
+      "next_stage": "topic"
 
     }
   ]
