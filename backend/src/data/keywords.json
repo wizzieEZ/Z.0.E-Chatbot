@@ -278,5 +278,17 @@
       "options":["another_question"],
       "next_stage": "topic"
     },
+    {
+      "id":"housing",
+      "stage": "topic",
+      "keywords": ["housing" , "house" , "accommodation"],
+      "response": ["Deggendorf has a wide variety of accommodations.",
+        "The average rent in Deggendorf is about €595/month, ranging from €410 to €840 depending on size and location.",
+        "However, student accommodations are significantly cheaper than private accommodations.",
+        "Would you like to know more about student accommodations or private accommodations?"
+      ],
+      "options": ["student_accommodation", "private_accommodation"],
+      "next_stage": "housing_subtopic"
+    },
   ]
 }
