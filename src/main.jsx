@@ -7,5 +7,15 @@ import ExportButton from './components/ExportButton';
 function MainApp() {
     const [messages, setMessages] = React.useState([]);
 
-    return null;
+    return (
+        <div>
+            <h1>Main App</h1>
+            <p>{messages.join(', ')}</p>
+            <ResetButton onReset={() => setMessages([])} />
+            <ExportButton messages={messages} />
+        </div>
+    );
 }
+
+const root = ReactDOM.createRoot(document.getElementById('root'));
+root.render(<MainApp />);
