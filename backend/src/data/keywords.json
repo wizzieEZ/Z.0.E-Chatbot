@@ -387,6 +387,20 @@
       ],
       "options": ["health_insurance", "family_visa"],
       "next_stage" : "visa_subtopic"
+    },
+    {
+      "id": "health_insurance",
+      "stage": "visa_subtopic",
+      "keywords": ["health insurance", "health insure", "insurance for health", "insurance health", "insure health", "insure my health"],
+      "response": [
+        "Of course. You may have heard that health insurance is mandatory in Germany. This is correct.",
+        "Typically you choose a provider (TK, AOK, Barmer) and then submit an online application including:", 
+        "Documents proving your passport, proof of address, employment/student status, as well as the first contribution.",
+        "You can opt out, but only if you are a civil servant, self employed, student over 30 years old, or earn more than EUR 73,800 (as of 2025)",
+        "You may ask questions about any previously mentioned topics now!"
+      ],
+      "options": ["another_question"],
+      "next_stage": "topic"
     }
   ]
 }
