@@ -2,24 +2,7 @@
   "metadata":{
   "topic": "THD-helper"
   },
-  "fallbacks": {
-    "soft":{
-      "id": "soft_fallback",
-      "response": [
-        "Sorry , I am unable to understand what you just said.",
-        "Could you please rephrase?"
-      ]
-    },
-    "hard": {
-      "id": "hard_fallback",
-      "response": [
-        "I am still unable to understand your response.",
-        "Let's start over from the beginning.",
-        "Welcome ! Are you an existing student at THD or do you plan to apply here in the future?"
-      ]
-    }
-  },
-  "global_intents":
+  "global_intents":[
     {
       "id": "another_question",
       "stage": "main_topics",
@@ -30,7 +13,24 @@
       ],
       "options": ["application_process", "housing", "job_market","blocked_account"]
 
-  },
+    },
+    {
+        "id": "soft_fallback",
+        "response": [
+          "Sorry , I am unable to understand what you just said.",
+          "Could you please rephrase?"
+        ]
+      },
+    {
+      "id": "hard_fallback",
+      "response": [
+        "I am still unable to understand your response.",
+        "Let's start over from the beginning.",
+        "Welcome ! Are you an existing student at THD or do you plan to apply here in the future?"
+      ],
+      "next_stage" : "start"
+    }
+    ],
   "intents": [
     {
       "id": "greeting",
