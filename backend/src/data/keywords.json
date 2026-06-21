@@ -19,6 +19,18 @@
       ]
     }
   },
+  "global_intents":
+    {
+      "id": "another_question",
+      "stage": "main_topics",
+      "keywords": ["another question", "next question", "next", "new question", "another"],
+      "response": [
+        "You can ask me lots of questions!",
+        "You can choose application, housing, job market, blocked account,"
+      ],
+      "options": ["application_process", "housing", "job_market","blocked_account"]
+
+  },
   "intents": [
     {
       "id": "greeting",
@@ -232,7 +244,7 @@
         "Would you like to ask another question?"
       ],
       "options": ["another_question"],
-      "next_stage": "topic"
+      "next_stage": "main_topics"
     },
     {
       "id": "job_market",
@@ -276,7 +288,7 @@
         "Would you like to ask another question?"
       ],
       "options":["another_question"],
-      "next_stage": "topic"
+      "next_stage": "main_topics"
     },
     {
       "id":"housing",
@@ -313,6 +325,6 @@
       ],
       "options": ["another_question","rent"],
       "next_stage": "housing_subtopic"
-    },
+    }
   ]
 }

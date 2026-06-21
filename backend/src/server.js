@@ -4,6 +4,8 @@ const http = require("http")
 const server = http.createServer(app);
 const { Server } = require("socket.io")
 const io = new Server(server);
+const Intentspath=path.join(__dirname,"data","intents.json")
+
 
 app.use(express.static("public"));
 io.on("connection", (socket) => {
