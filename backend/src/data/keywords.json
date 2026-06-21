@@ -370,6 +370,23 @@
       ],
       "options": ["blocked_acc", "health_insurance"],
       "next_stage" : "visa_subtopic"
+    },
+    {
+
+      "id": "blocked_acc",
+      "stage": "visa_subtopic",
+      "keywords": ["blocked account" , "blocked" , "blocked acc"],
+      "response": [
+        "Here is a short overview of a blocked account:",
+        "It is a Special bank account required by German authorities as proof that non-EU students or job‑seekers have enough money to cover living costs during their stay.",
+        "Basically, you deposit a fixed minimum amount before the visa; after arrival you can withdraw only a limited amount per month so the funds last for the intended duration.",
+        "Here are some widely chosen providers for blocked account:",
+        "(Expatrio, Fintiba, Coracle, Studely, Sparkasse)",
+        "Now would you prefer we go through the requirements for Health Insurance next? Or do you wanna know more about visas for family members?",
+        "If you want to ask questions about both (or a 3rd option from a previous response), just pick one and prompt me on the other after I complete my response."
+      ],
+      "options": ["health_insurance", "family_visa"],
+      "next_stage" : "visa_subtopic"
     }
   ]
 }
