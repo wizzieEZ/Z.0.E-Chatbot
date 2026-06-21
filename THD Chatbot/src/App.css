@@ -16,3 +16,27 @@
     color: #4a4e4c;
     background-color: #ffffff;
 }
+.send-button {
+    height: 56px;
+    font-size: 15px;
+    font-weight: 700;
+    border: none;
+    padding: 0px 24px;
+    outline: none;
+    background-color: #ffffff;
+    color: #3ba935; 
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.send-button:hover {
+    color: #7cd936; 
+    background-color: #fafcfb;
+}
+
+.v-divider {
+    height: 56px;
+    width: 1px;
+    align-self: center;
+    background-color: #d1d7d3;
+}
