@@ -17,14 +17,13 @@
     {
         "id": "soft_fallback",
         "response": [
-          "Sorry , I am unable to understand what you just said.",
-          "Could you please rephrase?"
+          "Sorry, I didn't quite get that. Could you try again, only say it a little differently?"
         ]
       },
     {
       "id": "hard_fallback",
       "response": [
-        "I am still unable to understand your response.",
+        "I'm really sorry about this, but I don't understand what you want.",
         "Let's start over from the beginning.",
         "Welcome ! Are you an existing student at THD or do you plan to apply here in the future?"
       ],
@@ -325,6 +324,35 @@
       ],
       "options": ["another_question","rent"],
       "next_stage": "housing_subtopic"
+    },
+    {
+      "id": "rent",
+      "stage":"housing_subtopic",
+      "keywords": ["rent","rents","renting"],
+      "response": [
+        "Here are the average rents per month:",
+        "Wohnheim Bahnhofstraße:€350–€430",
+        "Wohnheim Finkenhof (Detterstraße):€362–€504",
+        "Untere Himmelreichstraße:€372–€443",
+        "ERL Immobiliengruppe Hauptstraße:~€430",
+        "Deggendorfer Studentenviertel (DSV):~€350+",
+        "For the others, you will have to contact them for more information.",
+        "Now, would you like to learn about housing websites where you can look for accommodations, or would you like to ask another question?"
+      ],
+      "options":["housing_websites","another_question"],
+      "next_stage" : "housing_subtopic"
+    },
+        {
+      "id": "housing_websites",
+      "stage": "housing_subtopic",
+      "keywords": ["housing websites", "housing website"],
+      "response": [
+        "Here is a list of housing portals over Germany.",
+        "wg-gesucht.de, immobilienscout24.de,immowelt.de, immosurf.de, housingtarget.com, ohne-makler.net, ebay-kleinanzeigen.de",
+        "Now would you like to ask another question?"
+      ],
+      "options": ["another_question"],
+      "next_stage" : "topic"
     }
   ]
 }
