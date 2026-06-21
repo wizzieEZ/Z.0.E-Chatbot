@@ -353,6 +353,23 @@
       ],
       "options": ["another_question"],
       "next_stage" : "topic"
+    },
+    {
+      "id": "visa_process",
+      "stage": "topic",
+      "keywords": ["visa", "student visa", "apply visa", "apply for visa"],
+      "response": [
+        "Sure! The student visa process usually begins right after you receive your official admission (Immatrikulationsbescheinigung) letter.",
+        "You will need to open a Blocked account (with at least 11,904 Euros) and book an appointment at your local German Embassy.",
+        "Important documents you need to bring along in a dossier include: your valid passport, biometric photos, admission letter, health insurance, and language proficiency proof.",
+        "Of course, there's a brief interview you need to attend. Nothing to worry about, it's not an interrogation session. (unless you have a criminal past, I can't guarantee anything)",
+        "You might recall Health insurance being important alongside Blocked accounts.",
+        "Want a short overview of what a BLocked Account is?",
+        "Or would you like to learn more about the requirements for health insurance?", 
+        "If you want to ask questions about both, just pick one and prompt me on the other after I complete my response."
+      ],
+      "options": ["blocked_acc", "health_insurance"],
+      "next_stage" : "visa_subtopic"
     }
   ]
 }
