@@ -1,34 +1,43 @@
 import { useState } from 'react'
-import reactLogo from './assets/react.svg'
-import viteLogo from '/vite.svg'
 import './App.css'
+import MessageContainer from './components/MessageContainer'
+import MessageInput from './components/MessageInput'
+import SendButton from './components/SendButton'
+import ResetButton from './components/ResetButton'
+import ExportButton from './components/ExportButton'
 
 function App() {
-  const [count, setCount] = useState(0)
+  const [messages, setMessages] = useState([])
+  const [inputValue, setInputValue] = useState('')
+  const [socket, setSocket] = useState(null)
+
+  const handleReset = () => {
+    setMessages([])
+    setInputValue('')
+  }
+
+  const handleSend = () => {
+    if (inputValue.trim()) {
+      setMessages([...messages, { text: inputValue, sender: 'USER' }])
+      setInputValue('')
+    }
+  }
 
   return (
-    <>
-      <div>
-        <a href="https://vite.dev" target="_blank">
-          <img src={viteLogo} className="logo" alt="Vite logo" />
-        </a>
-        <a href="https://react.dev" target="_blank">
-          <img src={reactLogo} className="logo react" alt="React logo" />
-        </a>
+    <div className="app-container">
+      <h1>THD Chatbot</h1>
+      
+      <div className="chat-window">
+        <MessageContainer />
+        <MessageInput value={inputValue} onChange={setInputValue} />
+        <SendButton onClick={handleSend} />
       </div>
-      <h1>Vite + React</h1>
-      <div className="card">
-        <button onClick={() => setCount((count) => count + 1)}>
-          count is {count}
-        </button>
-        <p>
-          Edit <code>src/App.jsx</code> and save to test HMR
-        </p>
+
+      <div className="button-container">
+        <ResetButton onReset={handleReset} socket={socket} />
+        <ExportButton messages={messages} />
       </div>
-      <p className="read-the-docs">
-        Click on the Vite and React logos to learn more
-      </p>
-    </>
+    </div>
   )
 }
 
