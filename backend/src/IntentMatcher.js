@@ -45,7 +45,7 @@ function bestIntent(data,currentStage){
         }
     }
     // returning the best matched intent.
-    if (best > 0){
+    if (bestScore > 0){
         return best
     }
     // we found nothing in the current stage as well as the global intents.
