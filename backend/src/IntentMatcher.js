@@ -54,3 +54,12 @@ function bestIntent(data,currentStage){
     }
 }
 
+// search the desired intent according to the id
+function intentID(id){
+    const allIntents=[
+        ...intents.intents, // regular intents
+        ...intents.global_intents // global intents
+    ]
+    return allIntents.find(i => i.id === id) || null
+}
+export {normalize, intentScore, bestIntent, intentID}
