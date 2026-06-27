@@ -8,10 +8,10 @@
       "stage": "main_topics",
       "keywords": ["yes","another question", "next question", "next", "new question", "another"],
       "response": [
-        "You can ask me lots of questions! You can choose application, housing, job market, visa process.",
-        "Sure! What's next? Application process, housing, job market, or visa info?",
-        "Happy to keep going! Still covering: application, housing, job market, and visa. What next?",
-        "Of course! Which topic would you like: application, housing, job market, or visa?"
+        ["You can ask me lots of questions! You can choose application, housing, job market, visa process."],
+        ["Sure! What's next? Application process, housing, job market, or visa info?"],
+        ["Happy to keep going! Still covering: application, housing, job market, and visa. What next?"],
+        ["Of course! Which topic would you like: application, housing, job market, or visa?"]
       ],
       "options": ["application_process", "housing", "job_market","visa_process"]
 

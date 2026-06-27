@@ -16,10 +16,35 @@ function getSession(socketID){
         sessions.set(socketID,{
             stage:"start",
             context : {},
-            fallbackCount : 0
+            fallbackCount : 0,
+            responseCount : {}
         })
     }
     return sessions.get(socketID)
+}
+function getResponses(intent,session){
+    if (intent.response){
+        let count
+        if (session.responseCount[intent.id] === undefined){
+            count = 0
+        }
+        else {
+            count = session.responseCount[intent.id]
+        }
+
+        let variant = intent.response
+
+        let index
+        if (count >= variant.length){
+            index = variant.length - 1
+        }
+        else {
+            index = count
+        }
+        let chosen = variant[index]
+        return chosen.join(" ")
+    }
+    return intent.response.join(" ");
 }
 
 io.on("connection", (socket) => { // socket connection
