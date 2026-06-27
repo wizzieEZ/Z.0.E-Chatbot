@@ -26,7 +26,7 @@ function bestIntent(data,currentStage){
     const stageIntents = intents.filter(intent => intent.stage === currentStage); // stage specific intents in the JSON file which have the same stage.
     let best=null
     let bestScore=0;
-    // we first check weather the intent exists in the current stage.
+    // we first check whether the intent exists in the current stage.
     for(const intent of stageIntents){
         const s = intentScore(data,intent)
         if(s > bestScore){
