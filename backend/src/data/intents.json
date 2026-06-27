@@ -6,10 +6,10 @@
     {
       "id": "another_question",
       "stage": "main_topics",
-      "keywords": ["another question", "next question", "next", "new question", "another"],
+      "keywords": ["yes","another question", "next question", "next", "new question", "another"],
       "response": [
         "You can ask me lots of questions!",
-        "You can choose application, housing, job market, blocked account,"
+        "You can choose application, housing, job market, visa process."
       ],
       "options": ["application_process", "housing", "job_market","blocked_account"]
 
@@ -397,10 +397,20 @@
         "Typically you choose a provider (TK, AOK, Barmer) and then submit an online application including:", 
         "Documents proving your passport, proof of address, employment/student status, as well as the first contribution.",
         "You can opt out, but only if you are a civil servant, self employed, student over 30 years old, or earn more than EUR 73,800 (as of 2025)",
-        "You may ask questions about any previously mentioned topics now!"
-      ],
-      "options": ["another_question"],
-      "next_stage": "topic"
+        "Would you like to know about family visa or do you have another question?"
+      ]
+    },
+    {
+      "id": "family_visa",
+      "stage": "visa_subtopic",
+      "keywords": ["family visa", "family", "family members", "children visa", "dependent", "partner", "dependents", "partners"],
+      "response": [
+        "Sure! You're looking for the German Family Reunification Visa (Visum zur Familienzusammenführung).",
+        "It allows non-EU/EEA family members of international students to join them in Germany.",
+        "If you wanna bring along your spouse, he/she must prove German A1 level of proficiency. Children don't need to unless they're 16-18 years old.",
+        "Parents are only eligible for dependent/humanitarian reasons.",
+        "Would you like to ask another question?"
+      ]
     }
   ]
 }
