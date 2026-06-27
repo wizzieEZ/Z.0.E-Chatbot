@@ -8,10 +8,12 @@
       "stage": "main_topics",
       "keywords": ["yes","another question", "next question", "next", "new question", "another"],
       "response": [
-        "You can ask me lots of questions!",
-        "You can choose application, housing, job market, visa process."
+        "You can ask me lots of questions! You can choose application, housing, job market, visa process.",
+        "Sure! What's next? Application process, housing, job market, or visa info?",
+        "Happy to keep going! Still covering: application, housing, job market, and visa. What next?",
+        "Of course! Which topic would you like: application, housing, job market, or visa?"
       ],
-      "options": ["application_process", "housing", "job_market","blocked_account"]
+      "options": ["application_process", "housing", "job_market","visa_process"]
 
     },
     {
@@ -191,7 +193,7 @@
         "language": "german",
         "degree": "master"
       },
-      "next-stage" : "topic"
+      "next_stage" : "topic"
     },
     {
       "id": "application_process",
@@ -398,7 +400,9 @@
         "Documents proving your passport, proof of address, employment/student status, as well as the first contribution.",
         "You can opt out, but only if you are a civil servant, self employed, student over 30 years old, or earn more than EUR 73,800 (as of 2025)",
         "Would you like to know about family visa or do you have another question?"
-      ]
+      ],
+      "options": ["family_visa","another_question"],
+      "next_stage": ["visa_subtopic"]
     },
     {
       "id": "family_visa",
@@ -410,7 +414,9 @@
         "If you wanna bring along your spouse, he/she must prove German A1 level of proficiency. Children don't need to unless they're 16-18 years old.",
         "Parents are only eligible for dependent/humanitarian reasons.",
         "Would you like to ask another question?"
-      ]
+      ],
+      "options": ["another_question"],
+      "next_stage": ["topic"]
     }
   ]
 }
