@@ -10,27 +10,38 @@ function App() {
   const [messages, setMessages] = useState([])
   const [inputValue, setInputValue] = useState('')
   const [socket, setSocket] = useState(null)
+  const [isBotTyping, setIsBotTyping] = useState(false)
 
   const handleReset = () => {
     setMessages([])
     setInputValue('')
   }
 
-  const handleSend = () => {
-    if (inputValue.trim()) {
-      setMessages([...messages, { text: inputValue, sender: 'USER' }])
-      setInputValue('')
+  const handleSend = (e) => {
+    e.preventDefault()
+    const trimmed = inputValue.trim()
+    if (!trimmed) return
+
+    const userMsg = {
+      sender: 'USER',
+      text: trimmed,
+      timestamp: new Date().toLocaleString()
     }
-  }
+    setMessages([...messages, userMsg])
+    setInputValue('')
+    }
 
   return (
     <div className="app-container">
       <h1>THD Chatbot</h1>
       
       <div className="chat-window">
-        <MessageContainer />
-        <MessageInput value={inputValue} onChange={setInputValue} />
-        <SendButton onClick={handleSend} />
+        <MessageContainer messages={messages} typingStatus={isBotTyping ? 'Bot is typing...' : ''} />
+        <form className="message-form" onSubmit={handleSend}>
+          <MessageInput value={inputValue} onChange={setInputValue} />
+          <div className="v-divider"></div>
+          <SendButton onClick={handleSend} />
+        </form>
       </div>
 
       <div className="button-container">
