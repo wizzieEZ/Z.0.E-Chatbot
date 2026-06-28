@@ -12,7 +12,9 @@ function ExportButton({ messages }) {
     };
 
     return (
-        <button onClick={handleExport}>Export</button>
+        <button className="export-button" onClick={handleExport}>
+            Export
+        </button>
     );
 }
 
