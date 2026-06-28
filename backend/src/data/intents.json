@@ -461,5 +461,16 @@
       "options": ["another_question"],
       "next_stage" : "main_topics"
     },
+    {
+      "id": "campus_locations",
+      "stage": "topic",
+      "keywords": ["campus locations", "campus", "campus branches"],
+      "response": [
+        "Here are the alternative locations of the university: TH Cham, TH Pharrkirchen",
+        "What's next? university reputation and rankings? or another question?"
+      ],
+      "options": ["uni_rep", "another_question"],
+      "next_stage" : "campus_subtopic"
+    },
   ]
 }
