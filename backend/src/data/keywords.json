@@ -1,0 +1,418 @@
+{
+  "metadata":{
+    "topic": "THD-helper"
+  },
+  "global_intents":[
+    {
+      "id": "another_question",
+      "stage": "main_topics",
+      "keywords": ["another question", "next question", "next", "new question", "another"],
+      "response": [
+        "You can ask me lots of questions!",
+        "You can ask me about topics related to application processes, housing, job market, visa process, tuition/service fees, "
+      ],
+      "options": ["application_process", "housing", "job_market", "visa_process", "exam registration", "tuition_service_fees"]
+    },
+    {
+        "id": "soft_fallback",
+        "response": [
+          "Sorry, I didn't quite get that. Could you try again, only say it a little differently?"
+        ]
+      },
+    {
+      "id": "hard_fallback",
+      "response": [
+        "I'm really sorry about this, but I don't understand what you want.",
+        "Let's start over from the beginning.",
+        "Welcome ! Are you an existing student at THD or do you plan to apply here in the future?"
+      ],
+      "next_stage" : "start"
+    }
+  ],
+  "intents": [
+    {
+      "id": "greeting",
+      "stage": "start",
+      "keywords": [
+        "hello", "hi", "good morning", "good evening", "sup", "hallo", "servus", "hey", "good day"
+      ],
+      "response": [
+        "Welcome! I’m glad you have THD in your sights.",
+        "Right now, I’m wired to aid people applying to be students.",
+        "What is your preferred language to learn in – ‘English’ or ‘German’?"],
+      "options": ["german, english"],
+      "next_stage":"language"
+    },
+    {
+      "id": "english",
+      "stage": "language",
+      "keywords": [
+        "english",
+        "englisch"
+      ],
+      "response": [
+        "Gotcha! Are you looking for a Bachelor's degree course, or a Master's degree?",
+        "Just type 'English Bachelor' or 'English Master' "
+      ],
+      "options": ["english_bachelor","english_master"],
+      "context_updates": {
+        "language": "english"
+      },
+      "next_stage": "degree"
+    },
+    {
+      "id": "english_bachelor",
+      "stage": "degree",
+      "keywords": [
+        "english bachelor",
+        "english bachelors",
+        "english bachelors degree"
+      ],
+      "response": [
+        "Alright. Here are some of the Bachelor's Courses offered in English :",
+        "Artificial Intelligence",
+        "Energy Systems Engineering",
+        "Health Informatics",
+        "International Management",
+        "Health and Medical Tourism",
+        "I hope you've found something that interests you.",
+        "Now, would you like me to walk you through the application process, the job market, or housing information next? "
+      ],
+      "options": ["job_market", "application", "housing"],
+      "context_updates": {
+        "language": "english",
+        "degree": "bachelor"
+      },
+      "next_stage": "main_topics"
+    },
+    {
+      "id": "english_master",
+      "stage": "degree",
+      "keywords": ["english master","english masters","english master degree"],
+      "response": [
+        "Alright. Here are the Master's Courses offered in English:",
+        "Applied CS",
+        "AI and Data Science",
+        "Automative Software Engineering",
+        "Digital Health",
+        "Electrical Engineering and IT",
+        "Global Public Health",
+        "Healthy and Sustainable Buildings",
+        "Quantum Computing",
+        "International Tourism Development",
+        "Life Science Informatics",
+        "Mechatronics",
+        "I hope you've found something that interests you.",
+        "Now, would you like me to walk you through the application process, the job market, or housing information next? "
+      ],
+      "options": ["job_market", "application", "housing"],
+      "context_updates": {
+        "language": "english",
+        "degree": "master"
+      },
+      "next_stage": "main_topics"
+    },
+    {
+      "id": "german",
+      "stage": "language",
+      "keywords": [
+        "german" , "deutsch"
+      ],
+      "response": [
+        "Gotcha! Are you looking for a Bachelor's degree course, or a Master's degree?",
+        "Just type 'German Bachelor' or 'German Master' "
+      ],
+      "options": ["german_bachelor","german_master"],
+      "context_updates": {
+        "language": "german"
+      },
+      "next_stage": "degree"
+
+    },
+    {
+      "id": "german_bachelor",
+      "stage": "degree",
+      "keywords": [
+
+        "german bachelors", "german bachelor" , "deutsch bachelor"
+      ],
+      "response":[
+        "Alright. Here are some of the  Bachelor's courses offered in German:",
+        "Angewandte Informatik",
+        "Angewandte Sportwissenschaften",
+        "Angewandte Wirtschaftspsychologie",
+        "Außerklinische Akut- und Notfallversorgung",
+        "Bauingenieurwesen",
+        "Betriebswirtschaft",
+        "Bioinformatik",
+        "Building Products and Processes",
+        "Business Administration and Service Management",
+        "Management im Gesundheits-, Sozial- und Rettungswesen",
+        "I hope you've found something that interests you.",
+        "Now, would you like me to walk you through the application process, the job market, or housing information next? "
+      ],
+      "options": ["job_market", "application", "housing"],
+      "context_updates": {
+        "language": "german",
+        "degree": "bachelor"
+      },
+      "next_stage": "main_topics"
+    },
+    {
+      "id": "german_master",
+      "stage": "degree",
+      "keywords": [
+        "german masters",
+        "deutsch masters",
+        "german master"
+      ],
+      "response": [
+        "alright. Here are some of the Master's courses offered in German:",
+        "Angewandte Informatik / Infotronik",
+        "Angewandte Sportwissenschaften mit Schwerpunkt interprofessionelle Betreuung im Sport",
+        "Automotive Software Engineering",
+        "Bau- und Umweltingenieurwesen",
+        "Digital Business",
+        "Digital Business Psychology",
+        "Digital Health",
+        "Elektromobilität",
+        "Gründungsorientierte Spiele Entwicklung",
+        "I hope you've found something that interests you.",
+        "Now, would you like me to walk you through the application process, the job market, or housing information next? "
+      ],
+      "options": [
+        "job_market",
+        "application",
+        "housing"
+      ],
+      "context_updates": {
+        "language": "german",
+        "degree": "master"
+      },
+      "next-stage" : "main_topics"
+    },
+    {
+      "id": "application_process",
+      "stage": "topic",
+      "keywords": ["application", "application process"],
+      "response": [
+        "Sure! The application process is pretty straightforward.",
+        "Would you like to learn more about the documents, deadlines or language requirements?"
+      ],
+      "options": ["documents", "deadlines", "language_requirements"],
+      "next_stage": "application_subtopic"
+    },
+    {
+      "id": "documents",
+      "stage": "application_subtopic",
+      "keywords": [
+        "documents", "docs", "document"
+      ],
+      "response": [
+        "Alright! Here is a list of the typical documents required:",
+        "University entrance qualification, passport/ID, passport photo (35x45mm), CV, and optionally, internship proof.",
+        "What would you like to be briefed on next? The application deadline, language requirements, or do you have another question?"
+      ],
+      "options": ["deadline","language_requirements"],
+      "next_stage": "application_subtopic"
+    },
+    {
+      "id": "deadline",
+      "stage": "application_subtopic",
+      "keywords": [
+        "deadline","deadlines","application deadline"
+      ],
+      "response": [
+        "Application deadlines depend on which semester you want to apply.",
+        "In general for the winter semester, the application period is from the 15th of April to the 15th of July.",
+        "For the summer semester, the application period is from the 1st of October to the 15th of January.",
+        "Would you like to be informed of the language requirements or do you have another question?"
+      ],
+      "options": ["language_requirements","another_question"],
+      "next_stage": "application_subtopic"
+    },
+    {
+      "id": "language_requirements",
+      "stage": "application_subtopic",
+      "keywords": ["language","language requirement","language requirements"],
+      "response": [
+        "For English programs the minimum level of proficiency is B2 which corresponds to IELTS 6+ .",
+        "For German programs the minimum level of proficiency is B2 which corresponds to Goethe B2.",
+        "Would you like to ask another question?"
+      ],
+      "options": ["another_question"],
+      "next_stage": "main_topics"
+    },
+    {
+      "id": "job_market",
+      "keywords": ["job", "jobs", "job market"],
+      "stage":"topic",
+      "response": [
+        "You got it! So in Deggendorf, the unemployment rate is about 4%.",
+        "Your opportunities depend on the industry you'd wanna get into and your current qualifications.",
+        "Lower Bavaria's dominated by small & medium-sized enterprises: particularly in manufacturing, automotive supply and engineering. (Full-time job)",
+        "THD also frequently hires for research, academic and administrative roles, and is one of the more international environments in the city.",
+        "Though there is one factor you need to be aware of which is the language barrier. English-only professional jobs are very rare.",
+        "Unskilled english jobs are SUPER competitive too.",
+        "Would you like to know how the university can help you, or view a list of job portals?"
+      ],
+      "options": ["university_help","job_portal"],
+      "next_stage" : "job_market_subtopic"
+    },
+    {
+      "id":"university_help",
+      "stage": "job_market_subtopic",
+      "keywords": ["help","uni help","university","university help" ],
+      "response": [
+        "Here is how the university can help you:",
+        "You have a better chance by being active in the university. Choices there include HiWi(Student Assistant) for the university or Werkstudent for local companies.",
+        "There's also a Career Service that hosts an annual 'Firstcontact' job fair, weekly career talks, and offers resume-checking services to help students adapt to German application standards.",
+        "Now that that's over, wanna check out the job portals, or do you have another question?"
+      ],
+      "options": ["job_portal","another_question"],
+      "next_stage" : "job_market_subtopic"
+    },
+    {
+      "id": "job_portal",
+      "stage": "job_market_subtopic",
+      "keywords":["portal","job portal","job portals"],
+      "response": [
+        "Here are some job portals especially helpful for students:",
+        "LinkedIn: Best for working student rules, simply search 'Werkstudent + location'.",
+        "Indeed.de: Large database containing internship roles.",
+        "StepStone.de: Popular for corporate jobs, companies like Siemens and Bosch post student roles here.",
+        "arbeitsagentur.de: Official government job portal.",
+        "Would you like to ask another question?"
+      ],
+      "options":["another_question"],
+      "next_stage": "main_topics"
+    },
+    {
+      "id":"housing",
+      "stage": "topic",
+      "keywords": ["housing" , "house" , "accommodation"],
+      "response": ["Deggendorf has a wide variety of accommodations.",
+        "The average rent in Deggendorf is about €595/month, ranging from €410 to €840 depending on size and location.",
+        "However, student accommodations are significantly cheaper than private accommodations.",
+        "Would you like to know more about student accommodations or private accommodations?"
+      ],
+      "options": ["student_accommodation", "private_accommodation"],
+      "next_stage": "housing_subtopic"
+    },
+    {
+      "id": "student_accommodation",
+      "stage": "housing_subtopic",
+      "keywords": ["student housing" , "student accommodation"],
+      "response":[
+        "Here are some of the student housing options in Deggendorf:",
+        "Wohnheim Bahnhofstraße, Wohnheim Finkenhof (Detterstraße, Untere Himmelreichstraße, Frauenstraße (Finkenhof).",
+        "Would you like to view their rents or do you want to ask another question?"
+      ],
+      "options": ["another_question","rent"],
+      "next_stage": "housing_subtopic"
+    },
+    {
+      "id": "private_accommodation",
+      "stage": "housing_subtopic",
+      "keywords": ["private accommodation" , "private housing" , "private"],
+      "response": [
+        "Here are some of the private housing options in Deggendorf",
+        "Studentenpark 1, Studentenpark 2, Students @ Schachinger Gärten, ERL Immobiliengruppe, Deggendorfer Studentenviertel (DSV), Wagner Wohnbau.",
+        "Would you like to view their rents or do you want to ask another question?"
+      ],
+      "options": ["another_question","rent"],
+      "next_stage": "housing_subtopic"
+    },
+    {
+      "id": "rent",
+      "stage":"housing_subtopic",
+      "keywords": ["rent","rents","renting"],
+      "response": [
+        "Here are the average rents per month:",
+        "Wohnheim Bahnhofstraße:€350–€430",
+        "Wohnheim Finkenhof (Detterstraße):€362–€504",
+        "Untere Himmelreichstraße:€372–€443",
+        "ERL Immobiliengruppe Hauptstraße:~€430",
+        "Deggendorfer Studentenviertel (DSV):~€350+",
+        "For the others, you will have to contact them for more information.",
+        "Now, would you like to learn about housing websites where you can look for accommodations, or would you like to ask another question?"
+      ],
+      "options":["housing_websites","another_question"],
+      "next_stage" : "housing_subtopic"
+    },
+        {
+      "id": "housing_websites",
+      "stage": "housing_subtopic",
+      "keywords": ["housing websites", "housing website"],
+      "response": [
+        "Here is a list of housing portals over Germany.",
+        "wg-gesucht.de, immobilienscout24.de,immowelt.de, immosurf.de, housingtarget.com, ohne-makler.net, ebay-kleinanzeigen.de",
+        "Now would you like to ask another question?"
+      ],
+      "options": ["another_question"],
+      "next_stage" : "main_topics"
+    },
+    {
+      "id": "visa_process",
+      "stage": "topic",
+      "keywords": ["visa", "student visa", "apply visa", "apply for visa"],
+      "response": [
+        "Sure! The student visa process usually begins right after you receive your official admission (Immatrikulationsbescheinigung) letter.",
+        "You will need to open a Blocked account (with at least 11,904 Euros) and book an appointment at your local German Embassy.",
+        "Important documents you need to bring along in a dossier include: your valid passport, biometric photos, admission letter, health insurance, and language proficiency proof.",
+        "Of course, there's a brief interview you need to attend. Nothing to worry about, it's not an interrogation session. (unless you have a criminal past, I can't guarantee anything)",
+        "You might recall Health insurance being important alongside Blocked accounts.",
+        "Want a short overview of what a BLocked Account is?",
+        "Or would you like to learn more about the requirements for health insurance?", 
+        "If you want to ask questions about both, just pick one and prompt me on the other after I complete my response."
+      ],
+      "options": ["blocked_acc", "health_insurance"],
+      "next_stage" : "visa_subtopic"
+    },
+    {
+
+      "id": "blocked_acc",
+      "stage": "visa_subtopic",
+      "keywords": ["blocked account" , "blocked" , "blocked acc"],
+      "response": [
+        "Here is a short overview of a blocked account:",
+        "It is a Special bank account required by German authorities as proof that non-EU students or job‑seekers have enough money to cover living costs during their stay.",
+        "Basically, you deposit a fixed minimum amount before the visa; after arrival you can withdraw only a limited amount per month so the funds last for the intended duration.",
+        "Here are some widely chosen providers for blocked account:",
+        "(Expatrio, Fintiba, Coracle, Studely, Sparkasse)",
+        "Now would you prefer we go through the requirements for Health Insurance next? Or do you wanna know more about visas for family members?",
+        "If you want to ask questions about both (or a 3rd option from a previous response), just pick one and prompt me on the other after I complete my response."
+      ],
+      "options": ["health_insurance", "family_visa"],
+      "next_stage" : "visa_subtopic"
+    },
+    {
+      "id": "health_insurance",
+      "stage": "visa_subtopic",
+      "keywords": ["health insurance", "health insure", "insurance for health", "insurance health", "insure health", "insure my health"],
+      "response": [
+        "Of course. You may have heard that health insurance is mandatory in Germany. This is correct.",
+        "Typically you choose a provider (TK, AOK, Barmer) and then submit an online application including:", 
+        "Documents proving your passport, proof of address, employment/student status, as well as the first contribution.",
+        "You can opt out, but only if you are a civil servant, self employed, student over 30 years old, or earn more than EUR 73,800 (as of 2025)",
+        "You may ask questions about any previously mentioned topics now!"
+      ],
+      "options": ["another_question"],
+      "next_stage": "main_topics"
+    },
+    {
+      "id": "family_visa",
+      "stage": "visa_subtopic",
+      "keywords": ["family visa", "family", "family members", "children visa", "dependent", "partner", "dependents", "partners"],
+      "response": [
+        "Sure! You're looking for the German Family Reunification Visa (Visum zur Familienzusammenführung).", 
+        "It allows non-EU/EEA family members of international students to join them in Germany.",
+        "If you wanna bring along your spouse, he/she must prove German A1 level of proficiency. Children don't need to unless they're 16-18 years old.",
+        "Parents are only eligible for dependent/humanitarian reasons.",
+        "You may ask another question about any previously mentioned topics now!"
+      ],
+      "options": ["another_question"],
+      "next_stage" : "main_topics"
+    }
+  ]
+}
