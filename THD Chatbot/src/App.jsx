@@ -76,6 +76,7 @@ function App() {
   }
 
   return (
+    <div className="background">
     <div className="main">
       <div className="name">
         <ResetButton onReset={handleReset} socket={socket} />
@@ -98,6 +99,8 @@ function App() {
         <SendButton />
       </form>
     </div>
+    </div>
+
   )
 }
 

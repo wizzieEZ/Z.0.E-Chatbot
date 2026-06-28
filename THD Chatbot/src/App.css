@@ -107,7 +107,7 @@ body {
     background-color: #ffffff; 
     border: 1px solid #d1d7d3;
     width: 700px;
-    height: 800px;
+    height: 600px;
     overflow-y: auto;
     overflow-x: hidden;
     padding: 8px 0;
@@ -180,4 +180,18 @@ body {
 
 .reset-button:hover, .export-button:hover {
   background-color: rgba(255, 255, 255, 0.2);
+}
+
+.background {
+    width: 100vw;
+    background-image: url("./assets/thd.bg.2.jpg");
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+
+    min-height: 100vh;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
 }
