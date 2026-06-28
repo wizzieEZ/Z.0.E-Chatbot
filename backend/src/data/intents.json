@@ -17,6 +17,7 @@
 
     },
     {
+
         "id": "soft_fallback",
         "response": [
           "Sorry, I didn't quite get that. Could you try again, only say it a little differently?"
@@ -417,6 +418,19 @@
       ],
       "options": ["another_question"],
       "next_stage": ["topic"]
-    }
+    },
+    {
+      "id": "tuition_service_fees",
+      "stage": "topic",
+      "keywords": ["tuition fees", "service fees", "tuition and service fees", "how much do i pay each semester", "semester fees"],
+      "response": [
+        "Tuition fees each semester is 500 Euros, and you additionally have to pay student union fees which is 82 Euros.",
+        "You pay these fees before each semester begins. So every 6 months!",
+        "You might be wondering how you can ease the financial burden other than jobs. Would you like me to brief you on the scholarships available?",
+        "Or would you rather ask another question?"
+      ],
+      "options": ["scholarships", "another_question"],
+      "next_stage" : "fees_subtopic"
+    },
   ]
 }
