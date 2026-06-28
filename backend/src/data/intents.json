@@ -449,5 +449,17 @@
       "options": ["another_question", "cost_of_living"],
       "next_stage" : "fees_subtopic"
     },
+    {
+      "id": "cost_of_living",
+      "stage": "fees_subtopic",
+      "keywords": ["living cost", "cost of living", "living costs", "monthly expenses", "yearly expenses"],
+      "response": [
+        "Typically, the German authority has set the amount to 11,208 EUR (12 months of living expenses), distributed by:",
+        "Rent & Utilities: 500 EUR, Food & Groceries: 214 EUR, Health Insurance: 120 EUR, Other: 100 EUR.",
+        "Tuition fees not included. You can ask me about any previously mentioned topics now. Or would you like to ask another question?"
+      ],
+      "options": ["another_question"],
+      "next_stage" : "main_topics"
+    },
   ]
 }
