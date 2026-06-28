@@ -1,5 +1,6 @@
 import { useState, useEffect, useRef } from 'react'
 import './App.css'
+import io from 'socket.io-client'
 import MessageContainer from './MessageContainer'
 import MessageInput from './MessageInput'
 import SendButton from './SendButton'
@@ -20,8 +21,24 @@ function App() {
   const messagesEndRef = useRef(null)
 
   useEffect(() => {
-    messagesEndRef.current?.scrollIntoView({ behavior: 'smooth' })
-  }, [messages, typingStatus])
+  const newSocket = io('http://localhost:5000')
+  setSocket(newSocket)
+
+  newSocket.on('connect', () => {
+    console.log('Connected to backend')
+  })
+
+  newSocket.on('answer', (response) => {
+    setMessages(prev => [...prev, {
+      text: response,
+      sender: 'BOT',
+      timestamp: new Date().toLocaleTimeString()
+    }])
+    setTypingStatus('')
+  })
+
+  return () => newSocket.close()
+}, [])
 
   const handleReset = () => {
     setMessages([
@@ -34,7 +51,7 @@ function App() {
     setInputValue('')
     setTypingStatus('')
     if (socket) {
-      socket.emit('reset')
+      socket.emit('question', 'reset')
     }
   }
 
@@ -49,6 +66,12 @@ function App() {
     }
 
     setMessages(prev => [...prev, userMessage])
+    setTypingStatus('Bot is typing...')
+  
+    if (socket) {
+    socket.emit('question', inputValue.trim())
+    }
+  
     setInputValue('')
   }
 
