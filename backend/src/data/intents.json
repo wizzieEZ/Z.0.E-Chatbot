@@ -418,6 +418,59 @@
       ],
       "options": ["another_question"],
       "next_stage": "main_topics"
+    },
+    {
+      "id": "tuition_service_fees",
+      "stage": "topic",
+      "keywords": ["tuition fees", "service fees", "tuition and service fees", "how much do i pay each semester", "semester fees"],
+      "response": [
+        "Tuition fees each semester is 500 Euros, and you additionally have to pay student union fees which is 82 Euros.",
+        "You pay these fees before each semester begins. So every 6 months!",
+        "You might be wondering how you can ease the financial burden other than jobs. Would you like me to brief you on the scholarships available?",
+        "Or would you rather ask another question?"
+      ],
+      "options": ["scholarships", "another_question"],
+      "next_stage" : "fees_subtopic"
+    },
+    {
+      "id": "scholarships",
+      "stage": "fees_subtopic",
+      "keywords": ["scholarship", "scholarships"],
+      "response": [
+        "For scholarships, you have multiple options: DAAD, Deutschlandstipendium.",
+        "DAAD (Deutscher Akademischer Austauschdienst) is the world's largest funding organization for international students and researchers coming to Germany.",
+        "They're aimed at graduates, doctoral students, post docs, and some bachelor's funding exists. They do not have to be paid back.", 
+        "They typically provide a monthly stipend (currently around 992 EUR for students and 1,300 EUR for doctoral candidates).",
+        "Alternatively, Deutschlandstipendium is a more popular merit-based scholarship. It is open to Bachelor's, Master's, and doctoral candidates, including international and EU students.",
+        "They provide a monthly stipend of about 300 Euro.",
+        "Though, Successful applicants usually need to demonstrate strong academic performance, promising potential for future success, and social commitment (such as volunteer experience).",
+        "You might wanna ask about the cost of living now. Or would you like to ask another question about any previously mentioned topics?"
+      ],
+      "options": ["another_question", "cost_of_living"],
+      "next_stage" : "fees_subtopic"
+    },
+    {
+      "id": "cost_of_living",
+      "stage": "fees_subtopic",
+      "keywords": ["living cost", "cost of living", "living costs", "monthly expenses", "yearly expenses"],
+      "response": [
+        "Typically, the German authority has set the amount to 11,208 EUR (12 months of living expenses), distributed by:",
+        "Rent & Utilities: 500 EUR, Food & Groceries: 214 EUR, Health Insurance: 120 EUR, Other: 100 EUR.",
+        "Tuition fees not included. You can ask me about any previously mentioned topics now. Or would you like to ask another question?"
+      ],
+      "options": ["another_question"],
+      "next_stage" : "main_topics"
+    },
+    {
+      "id": "campus_locations",
+      "stage": "topic",
+      "keywords": ["campus locations", "campus", "campus branches"],
+      "response": [
+        "Here are the alternative locations of the university: TH Cham, TH Pharrkirchen",
+        "What's next? university reputation and rankings? or another question?"
+      ],
+      "options": ["uni_rep", "another_question"],
+      "next_stage" : "campus_subtopic"
     }
   ]
 }
