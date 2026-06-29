@@ -1,5 +1,5 @@
-import path from "path";
-import fs from "fs";
+const path = require("path");
+const fs = require("fs");
 
 const Intentspath=path.join(__dirname,"data","intents.json")
 const intents = JSON.parse(fs.readFileSync(Intentspath, "utf-8"))
@@ -23,7 +23,7 @@ function intentScore(data,intent){
 // function which returns the best intent corresponding to the keywords in the data sent by the client, based on the score.
 function bestIntent(data,currentStage){
     const globalIntents = intents.global_intents // global intents in the JSON file which are always available, no matter the stage.
-    const stageIntents = intents.filter(intent => intent.stage === currentStage); // stage specific intents in the JSON file which have the same stage.
+    const stageIntents = intents.intents.filter(intent => intent.stage === currentStage); // stage specific intents in the JSON file which have the same stage.
     let best=null
     let bestScore=0;
     // we first check whether the intent exists in the current stage.
@@ -62,4 +62,10 @@ function intentID(id){
     ]
     return allIntents.find(i => i.id === id) || null
 }
-export {normalize, intentScore, bestIntent, intentID}
+
+module.exports = {
+    normalize,
+    intentScore,
+    bestIntent,
+    intentID,
+}
