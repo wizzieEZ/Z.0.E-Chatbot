@@ -7,7 +7,7 @@
       "id": "another_question",
       "stage": "main_topics",
       "keywords": ["yes","another question", "next question", "next", "new question", "another"],
-      "response": [
+      "responses": [
         ["You can ask me lots of questions! You can choose application, housing, job market, visa process."],
         ["Sure! What's next? Application process, housing, job market, or visa info?"],
         ["Happy to keep going! Still covering: application, housing, job market, and visa. What next?"],
@@ -402,7 +402,7 @@
         "Would you like to know about family visa or do you have another question?"
       ],
       "options": ["family_visa","another_question"],
-      "next_stage": ["visa_subtopic"]
+      "next_stage": "visa_subtopic"
     },
     {
       "id": "family_visa",
@@ -416,7 +416,7 @@
         "Would you like to ask another question?"
       ],
       "options": ["another_question"],
-      "next_stage": ["topic"]
+      "next_stage": "topic"
     }
   ]
 }
