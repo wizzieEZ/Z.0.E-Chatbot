@@ -44,7 +44,7 @@
         "Welcome! I’m glad you have THD in your sights.",
         "Right now, I’m wired to aid people applying to be students.",
         "What is your preferred language to learn in – ‘English’ or ‘German’?"],
-      "options": ["german, english"],
+      "options": ["german", "english"],
       "next_stage":"language"
 
     },
@@ -267,7 +267,7 @@
     {
       "id":"university_help",
       "stage": "job_market_subtopic",
-      "keywords": ["help","uni help","university","university help" ],
+      "keywords": ["help","uni help","university help" ],
       "response": [
         "Here is how the university can help you:",
         "You have a better chance by being active in the university. Choices there include HiWi(Student Assistant) for the university or Werkstudent for local companies.",
