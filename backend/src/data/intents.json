@@ -660,6 +660,19 @@
       ],
       "options": ["another_question"],
       "next_stage" : "main_topics"
+    },
+    {
+      "id": "mensa",
+      "stage": "topic",
+      "keywords": ["mensa", "cafeteria", "eat", "cafe"],
+      "response": [
+        "THD's Cafeteria/Mensa is available on-site, open from 1100 to 1400 hours.",
+        "Thanks to the Student Union, there will always be vegan/vegetarian options every day. Though, there is a fee you pay together with the tuition fees every semester.",
+        "They accept mainly card payments. But if you use a student ID card (need to reload), you'll get a lower price!",
+        "Wanna ask about the student ID card? Or are you curious now about the fees. Another question is also acceptable."
+      ],
+      "options": ["student_id_card", "tuition_service_fees", "another_question"],
+      "next_stage" : "main_topics"
     }
   ]
 }
