@@ -6,14 +6,13 @@
     {
       "id": "another_question",
       "stage": "main_topics",
-      "keywords": ["yes","another question", "next question", "next", "new question", "another"],
-      "responses": [
-        ["You can ask me lots of questions! You can choose application, housing, job market, visa process."],
-        ["Sure! What's next? Application process, housing, job market, or visa info?"],
-        ["Happy to keep going! Still covering: application, housing, job market, and visa. What next?"],
-        ["Of course! Which topic would you like: application, housing, job market, or visa?"]
+      "response": [
+        ["You can ask me lots of questions! You can ask me about topics related to application processes, housing, job market, visa process, tuition/service fees, campus locations, city life, software used, credit transfer, changing programs, student ID card, exam registration and official contacts."],
+        ["Sure! What's next? Application processes, housing, job market, visa process, tuition/service fees, campus locations, city life, software used, credit transfer, changing programs, student ID card, exam registration and official contacts."],
+        ["Happy to keep going! Still covering: application processes, housing, job market, visa process, tuition/service fees, campus locations, city life, software used, credit transfer, changing programs, student ID card, exam registration and official contacts."],
+        ["Of course! Which topic would you like: application processes, housing, job market, visa process, tuition/service fees, campus locations, city life, software used, credit transfer, changing programs, student ID card, exam registration and official contacts."]
       ],
-      "options": ["application_process", "housing", "job_market","visa_process"],
+      "options": ["application_process", "housing", "job_market", "visa_process", "exam registration", "tuition_service_fees", "campus_locations", "city_life", "software_used", "credit_transfer", "program_change", "student_id_card", "exam_registration", "official_contact"],
       "next_stage": "topic"
 
     },
@@ -617,7 +616,7 @@
     {
     "id": "student_id_card",
     "stage": "topic",
-    "keywords": ["student id", "id card", "student card", "uni card", "studentenausweis", "chip card", "get my id", "replace id"],
+    "keywords": ["student id", "id card", "student card", "student id card", "uni card", "studentenausweis", "chip card", "get my id", "replace id"],
     "response": [
         "Once you're enrolled, you'll get your student ID card from the Student Services Centre.",
         "Use it for cafeteria payments, copy shop, car park access, and as proof of enrolment for exams and student discounts.",
