@@ -673,6 +673,19 @@
       ],
       "options": ["student_id_card", "tuition_service_fees", "another_question"],
       "next_stage" : "main_topics"
+    },
+        {
+      "id": "wifi",
+      "stage": "topic",
+      "keywords": ["wifi", "mobile data", "wifi network", "network", "wi-fi network"],
+      "response": [
+        "For network connectivity options for your device, you can connect to 'Eduroam' or 'BayernWLAN'",
+        "Eduroam covers a wide network and beyond university grounds. It's secure (THD-managed) and has restrictions. Quite fast though.",
+        "BayernWLAN is an open WiFi network. Take precautions when using it.",
+        "Got another question? You can ask previously mentioned ones if you didn't get the chance to request it."
+      ],
+      "options": ["another_question"],
+      "next_stage" : "main_topics"
     }
   ]
 }
