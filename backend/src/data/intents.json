@@ -548,6 +548,30 @@
       ],
       "options": ["ilearn", "another_question"],
       "next_stage" : "software_subtopic"
+    },
+    {
+      "id": "ilearn",
+      "stage": "software_subtopic",
+      "keywords": ["ilearn", "virtual classroom","virtual classrooms", "online classroom", "online classrooms"],
+      "response": [
+        "iLearn is the primary platform for professors to share presentations, assignments and announcements (I mean, would you rather google classroom?)",
+        "Professors may also schedule meeting links there. Also, keep watch on deadlines for assignments!",
+        "Wanna go through what Primuss is? Or another question in mind?"
+      ],
+      "options": ["primuss", "another_question"],
+      "next_stage" : "software_subtopic"
+    },
+    {
+      "id": "primuss",
+      "stage": "software_subtopic",
+      "keywords": ["primuss", "primusss"],
+      "response": [
+        "Primuss is a pretty important website, used to make payments, monitor exam results + registration, change personal details etc.",
+        "It's basically where you maintain your identity as a student there.",
+        "What's up next, previously mentioned question? Or have you another one?"
+      ],
+      "options": ["another_question"],
+      "next_stage" : "main_topics"
     }
   ]
 }
