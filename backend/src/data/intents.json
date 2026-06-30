@@ -508,6 +508,46 @@
       ],
       "options": ["city_life", "another_question"],
       "next_stage" : "main_topics"
+    },
+    {
+      "id": "classroom_designate",
+      "stage": "topic",
+      "keywords": ["find my classroom", "classroom", "classrooms"],
+      "response": [
+        "Sure! Classroom notations can be confusing. Classes in the main building follow a notation of a letter then 3 digits:",
+        "For example, A104. A means building A, 1 means level 1, 04 is the unique class number.",
+        "Got a new question? Or perhaps something we've missed?"
+      ],
+      "options": ["another_question"],
+      "next_stage" : "main_topics"
+    },
+    {
+      "id": "software_used",
+      "stage": "topic",
+      "keywords": ["software", "apps", "websites", "app", "website"],
+      "response": [
+        "The university uses the following software:", 
+        "the official website at th-deg.de, ",
+        "official email platform at webmail.stud.th-deg.de,",
+        "the official online classrooms at iLearn.th-deg.de,",
+        "and finally the Primuss Portal at www3.primuss.de.",
+        "Wanna learn aout the webmail platform first? Or do you have another question?"
+      ],
+      "options": ["webmail", "another_question"],
+      "next_stage" : "software_subtopic"
+    },
+    {
+      "id": "webmail",
+      "stage": "software_subtopic",
+      "keywords": ["email", "webmail"],
+      "response": [
+        "Webmail is the primary (and only) way to access your email account. Personal emails aren't going to cut it here.",
+        "You will need to use your special email address, different than what you use to sign into the other websites/apps.",
+        "The email address format in question is as follows: firstname.lastname@stud.th-deg.de",
+        "Wanna learn about iLearn next? Or do you have another question in mind?"
+      ],
+      "options": ["ilearn", "another_question"],
+      "next_stage" : "software_subtopic"
     }
   ]
 }
