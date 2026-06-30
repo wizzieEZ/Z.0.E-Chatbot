@@ -496,6 +496,18 @@
       ],
       "options": ["safety", "another_question"],
       "next_stage" : "qol_subtopic"
+    },
+    {
+      "id": "safety",
+      "stage": "qol_subtopic",
+      "keywords": ["safety", "safe", "crime", "is it safe", "security"],
+      "response": [
+        "You can rest easy! Germany is generally one of the safest countries in the world, and small Bavarian towns like Deggendorf are exceptionally safe.",
+        "Violent crime is extremely rare, and students typically feel very comfortable walking around the city and using public transport, even late at night.",
+        "Do you have a new question or would you like me to brief you through city life again?"
+      ],
+      "options": ["city_life", "another_question"],
+      "next_stage" : "main_topics"
     }
   ]
 }
