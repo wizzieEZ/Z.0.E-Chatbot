@@ -572,6 +572,33 @@
       ],
       "options": ["another_question"],
       "next_stage" : "main_topics"
+    },
+    {
+      "id": "official_contact",
+      "stage": "topic",
+      "keywords": ["real person", "official contact", "manager", "unanswered", "unresolved"],
+      "response": [
+        "I'm sorry I wasn't able to help you in that aspect. Here are some helpful contacts that can assist you further:",
+        "Send them an email at welcome@th-deg.de or call the main desk at +49 991 3615-0.",
+        "Do you have other questions?"
+      ],
+      "options": ["another_question"],
+      "next_stage" : "main_topics"
+    },
+    {
+      "id": "exam_registration",
+      "stage": "topic",
+      "keywords": [
+        "register for my exams", "register for my exam", "register for the exam", "register for the exams",
+        "register for exams", "register for exam", "exam register", "exam registration"
+      ],
+      "response": [
+        "For exams, you will need to register for them before the examination through the Primuss portal, at www3.primuss.de,",
+        "following that, click on 'My Exams' or 'Meine Pruefungen' and head to the bottom of the list.",
+        "You may ask me another question about previously mentioned topics now!"
+      ],
+      "options": ["another_question"],
+      "next_stage" : "main_topics"
     }
   ]
 }
