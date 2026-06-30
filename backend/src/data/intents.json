@@ -249,6 +249,20 @@
       "next_stage": "main_topics"
     },
     {
+    "id": "academic_calendar",
+    "stage": "topic",
+    "keywords": ["semester dates", "semester start", "semester ends", "academic calendar", "when does semester start", "lecture period", "vorlesungszeit"],
+    "response": [
+      "Semester dates are pretty standard:",
+      "Winter semester usually runs from October to March, summer semester from April to September.",
+      "Semester break is usually mid February to mid March for winter semester and the whole of August and September for summer semester.",
+      "Lecture periods vary slightly each year so check the THD website for exact dates.",
+      "Want deadlines for applying or have you got another question?"
+    ],
+    "options": ["deadline", "another_question"],
+    "next_stage": "application_subtopic"
+    },
+    {
       "id": "job_market",
       "keywords": ["job", "jobs", "job market"],
       "stage":"topic",
@@ -572,6 +586,47 @@
       ],
       "options": ["another_question"],
       "next_stage" : "main_topics"
+    },
+    {
+    "id": "credit_transfer",
+    "stage": "topic",
+    "keywords": ["transfer credits", "credit recognition", "previous studies", "credit transfer", "recognition of prior learning", "anerkennung"],
+    "response": [
+      "Transferring credits is possible but it's a process.",
+      "You'll need to submit your previous course syllabi, transcripts, and module descriptions to the examination office or the specific subject's lecturer.",
+      "They'll evaluate each course individually. It's best to discuss this with your program coordinator first.",
+      "Do you need the official contact or another question?"
+    ],
+    "options": ["official_contact", "another_question"],
+    "next_stage": "main_topics"
+    },
+    {
+    "id": "program_change",
+    "stage": "topic",
+    "keywords": ["change program", "switch program", "change degree", "switch major", "change course", "program transfer"],
+    "response": [
+      "Switching programs is possible but depends on a few things.",
+      "You'll need to talk to your program coordinator and the admissions office.",
+      "Usually you have to reapply through the normal process, but some programs allow internal transfers.",
+      "Contact the International Office or your coordinator for specifics.",
+      "Need contact info or another question?"
+    ],
+    "options": ["official_contact", "another_question"],
+    "next_stage": "main_topics"
+    },
+    {
+    "id": "student_id_card",
+    "stage": "topic",
+    "keywords": ["student id", "id card", "student card", "uni card", "studentenausweis", "chip card", "get my id", "replace id"],
+    "response": [
+        "Once you're enrolled, you'll get your student ID card from the Student Services Centre.",
+        "Use it for cafeteria payments, copy shop, car park access, and as proof of enrolment for exams and student discounts.",
+        "Validate it every semester at the terminals in Building B's  foyer.",
+        "Lose it? Apply for a replacement through the THD website and rebook any credit balance through the Studentenwerk.",
+        "Need contact info or another question?"
+    ],
+    "options": ["official_contact", "another_question"],
+    "next_stage": "main_topics"
     },
     {
       "id": "official_contact",
