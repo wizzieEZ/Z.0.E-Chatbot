@@ -86,6 +86,10 @@ io.on("connection", (socket) => { // socket connection
         else{
             session.fallbackCount=0
         }
+        if (intent.context_updates) {
+            session.context = {...session.context, ...intent.context_updates}; // update the context
+            console.log(`Updated context for ${socket.id}:`,session.context); // log the context
+        }
         session.stage=intent.next_stage ? intent.next_stage: session.stage
         const answer = getResponses(intent, session) // getting the appropriate response
         socket.emit("answer",answer) // emit the response over the socket
