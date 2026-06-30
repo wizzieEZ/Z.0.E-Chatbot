@@ -10,16 +10,6 @@ const Intentspath=path.join(__dirname,"data","intents.json") // import the inten
 const intents = JSON.parse(fs.readFileSync(Intentspath, "utf-8")) // import the intents
 const {normalize, intentID, bestIntent} = require("./IntentMatcher"); // import the functions defined in the intent matcher
 
-// it is an array which stores responses so that we don't output the same one every time we hit 'another questions' intent.
-const alreadyVisitedResponses = [
-    "We've already covered that! Type 'another' to explore a different topic.",
-    "You asked about that earlier! Want to pick a new topic instead?",
-    "Already been there! Type 'another' to keep going.",
-    "We went through that one already — anything else you'd like to know?"
-];
-
-let alreadyVisitedCount = 0;
-
 // stores sessions for each socket/user.
 const sessions= new Map()
 function getSession(socketID){
@@ -29,7 +19,6 @@ function getSession(socketID){
             context : {},
             fallbackCount : 0,
             responseCount : {}, // counts the number of responses given
-            visitedTopics : new Set() // stores the visited topics
         })
     }
     return sessions.get(socketID)
