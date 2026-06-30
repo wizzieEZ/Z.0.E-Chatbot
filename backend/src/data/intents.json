@@ -471,6 +471,31 @@
       ],
       "options": ["uni_rep", "another_question"],
       "next_stage" : "campus_subtopic"
+    },
+    {
+      "id": "uni_rep",
+      "stage": "campus_subtopic",
+      "keywords": ["reputation", "ranking", "university ranking", "uni ranking", "uni rankings", "campus ranking", "campus ranking"],
+      "response": [
+        "For TH Deggendorf, they're hosting the next WURI (World's Universities with Real Impact) due to impressive rankings in it.",
+        "For TH Pfarrkirchen, they're entirely english-speaking and ranked 14th in WURI, category 'Kosten-Nutzen-Management'.",
+        "For TH Cham, they specialize in mechatronics and culture-technology integration, ranking 9th in WURI for 'Tech Development and Application.",
+        "You can ask me about any previously mentioned topics now. Or would you like to ask another question?"
+      ],
+      "options": ["another_question"],
+      "next_stage" : "main_topics"
+    },
+    {
+      "id": "city_life",
+      "stage": "topic",
+      "keywords": ["life in deggendorf", "life in the city", "life on campus", "life"],
+      "response": [
+        "Deggendorf is a beautiful, student-friendly university town located right on the Danube river, known as the Gateway to the Bavarian Forest.",
+        "The campus has a vibrant international community, lots of university sports (Hochschulsport), and great outdoor activities like hiking and skiing nearby.",
+        "Would you like to know about 'safety' in our city, or would you like to go back to another question?"
+      ],
+      "options": ["safety", "another_question"],
+      "next_stage" : "qol_subtopic"
     }
   ]
 }
