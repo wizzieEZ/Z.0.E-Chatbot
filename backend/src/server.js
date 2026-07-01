@@ -1,15 +1,16 @@
-const express = require('express');
+const express = require('express')
 const app = express()
 const http = require("http")
-const path = require("path");
-const server = http.createServer(app);
+const path = require("path")
+const server = http.createServer(app)
 const { Server } = require("socket.io")
 const fs = require("fs")
-const io = new Server(server);
-const Intentspath=path.join(__dirname,"data","intents.json") // import the intents path
-const intents = JSON.parse(fs.readFileSync(Intentspath, "utf-8")) // import the intents
-const {normalize, intentID, bestIntent} = require("./IntentMatcher"); // import the functions defined in the intent matcher
+const io = new Server(server)
+const intentPath=path.join(__dirname,"data","intents.json") // import the intents path
+const intents = JSON.parse(fs.readFileSync(intentPath, "utf-8")) // import the intents
+const {normalize, intentID, bestIntent} = require("./IntentMatcher") // import the functions defined in the intent matcher
 
+app.use(express.static(path.join(__dirname, "public"))) // serving the public directory
 // stores sessions for each socket/user.
 const sessions= new Map()
 function getSession(socketID){
@@ -23,64 +24,64 @@ function getSession(socketID){
     }
     return sessions.get(socketID)
 }
-// function which returns the desired response for an intent.
+// array which stores the prefixes to previously visited topics, we do this so as to not repeat exactly the same response
+const repeatPrefixes = [
+    "As we talked before, ",
+    "Just to remind you, ",
+    "As we already covered, ",
+    "To recap, ",
+    "Like stated before, ",
+    "As previously discussed, ",
+    "If you recall, ",
+    "As mentioned earlier, "
+]
+// function which returns the desired response for an intent
 // NOTE: only the 'another question' intent has the property 'responses' others have  property 'response'
 function getResponses(intent,session){
-    if (intent.responses){ // if intent has property 'responses' which corresponds to the 'another question' intent
-        let count // variable which stores number of times 'another question' intent was used
-        if (session.responseCount[intent.id] === undefined){
-            count = 0 // intitialize count to 0 at the start
-        }
-        else {
-            count = session.responseCount[intent.id]
-        }
-
-        let variant = intent.responses // array which stores arrays of responses of the 'another question' intent
-
-        let index // index which increments every time the 'another question' id is triggered
-        if (count >= variant.length){
-            index = variant.length - 1 // if the count is more than the number of responses in the 'another question' intent we use the last response.
-        }
-        else {
-            index = count
-        }
-        let chosen = variant[index] // chose the response corresponding to the id
-        session.responseCount[intent.id] = count + 1 // increment the id so that we get a new response every time we hit the 'another question' intent
-        return chosen.join(" ")
+    // initializing the hit counter of the specific intent
+    if (session.responseCount[intent.id] === undefined){
+        session.responseCount[intent.id] = 0
     }
-    return intent.response.join(" "); // if not 'another question' then return the response to the regular intents
+    // handling the case if the intent is 'another question'
+   if(intent.responses) {
+       let count = session.responseCount[intent.id]
+       let variants = intent.responses // array which stores all variants of the 'another question' intent response
+       let index = count % variants.length // rotate through the variants
+       session.responseCount[intent.id] = count + 1 // update the count
+       return variants[index].join("\n")
+   }
+   // handling the regular intents like housing, job market, etc
+   let regularResponse = intent.response.join("\n")
+    // we are checking if this intent has been visited before in this session
+    if (session.responseCount[intent.id] > 0 && !["greeting", "soft_fallback", "hard_fallback"].includes(intent.id)){
+        let prefixIndex = (session.responseCount[intent.id] - 1) % repeatPrefixes.length // rotate through the prefixes so as to prevent repetition of responses
+        regularResponse = repeatPrefixes[prefixIndex] + regularResponse // append the prefix and the actual response
+    }
+    session.responseCount[intent.id] +=1
+    return regularResponse
 }
 
 io.on("connection", (socket) => { // socket connection
-    console.log(`connected ${socket.id}`);
+    console.log(`connected ${socket.id}`)
 
     socket.on("disconnect", (reason) => { // socket disconnection
-        console.log(`disconnect ${socket.id} due to ${reason}`);  // print the reason of disconnection on the console
-    });
+        console.log(`disconnect ${socket.id} due to ${reason}`)  // print the reason of disconnection on the console
+    })
 
     socket.on("question", (data) => {
-        console.log("received question:", data); // print the question from the frontend on the console
-        const session=getSession(socket.id) // store session per socket
+        console.log("received question:", data)// print the question from the frontend on the console
+        const session=getSession(socket.id) // store session per socket connection
         if (data ==="reset"){ // reset the backend context as a result of pressing the reset button on the frontend
             sessions.set(socket.id,{
                 stage:"start",
                 context : {},
                 fallbackCount : 0,
                 responseCount : {},
-                visitedTopics : new Set()
             })
             return
         }
         let intent = bestIntent(normalize(data),session.stage)
-        if ( intent && session.visitedTopics.has(intent.id) ){ // we check if this intent has been visited before.
-            const msg = alreadyVisitedResponses[alreadyVisitedCount]
-            alreadyVisitedCount++
-            socket.emit("answer", msg)
-            return
-        }
-        if (intent){
-            session.visitedTopics.add(intent.id)
-        }
+
         if(!intent) { // we find no matching intent
             session.fallbackCount++ // increment the fallback count
             let fallbackType = ""
@@ -96,15 +97,16 @@ io.on("connection", (socket) => { // socket connection
             session.fallbackCount=0
         }
         if (intent.context_updates) {
-            session.context = {...session.context, ...intent.context_updates}; // update the context
-            console.log(`Updated context for ${socket.id}:`,session.context); // log the context
+            session.context = {...session.context, ...intent.context_updates} // update the context
+            console.log(`Updated context for ${socket.id}:`,session.context) // log the context
         }
         session.stage=intent.next_stage ? intent.next_stage: session.stage
         const answer = getResponses(intent, session) // getting the appropriate response
         socket.emit("answer",answer) // emit the response over the socket
-    });
-});
+    })
+})
 
-server.listen(5000, () => {
-    console.log("server started at port 5000");
-});
+const PORT = process.env.PORT || 3000
+server.listen(PORT ,() => {
+    console.log(`server started at port ${PORT}`)
+})
