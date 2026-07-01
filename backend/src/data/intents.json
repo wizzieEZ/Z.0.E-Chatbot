@@ -256,7 +256,7 @@
         "Would you like to ask another question?"
       ],
       "options": ["another_question"],
-      "next_stage": "main_topics"
+      "next_stage": "topic"
     },
     {
     "id": "academic_calendar",
@@ -314,7 +314,7 @@
         "Would you like to ask another question?"
       ],
       "options":["another_question"],
-      "next_stage": "main_topics"
+      "next_stage": "topic"
     },
     {
       "id":"housing",
@@ -367,7 +367,7 @@
         "Now, would you like to learn about housing websites where you can look for accommodations, or would you like to ask another question?"
       ],
       "options":["housing_websites","another_question"],
-      "next_stage" : "housing_subtopic"
+      "next_stage" : "topic"
     },
         {
       "id": "housing_websites",
@@ -441,7 +441,7 @@
         "Would you like to ask another question?"
       ],
       "options": ["another_question"],
-      "next_stage": "main_topics"
+      "next_stage": "topic"
     },
     {
       "id": "tuition_service_fees",
@@ -483,7 +483,7 @@
         "Tuition fees not included. You can ask me about any previously mentioned topics now. Or would you like to ask another question?"
       ],
       "options": ["another_question"],
-      "next_stage" : "main_topics"
+      "next_stage" : "topic"
     },
     {
       "id": "campus_locations",
@@ -507,7 +507,7 @@
         "You can ask me about any previously mentioned topics now. Or would you like to ask another question?"
       ],
       "options": ["another_question"],
-      "next_stage" : "main_topics"
+      "next_stage" : "topic"
     },
     {
       "id": "city_life",
@@ -531,7 +531,7 @@
         "Do you have a new question or would you like me to brief you through city life again?"
       ],
       "options": ["city_life", "another_question"],
-      "next_stage" : "main_topics"
+      "next_stage" : "topic"
     },
     {
       "id": "classroom_designate",
@@ -543,7 +543,7 @@
         "Got a new question? Or perhaps something we've missed?"
       ],
       "options": ["another_question"],
-      "next_stage" : "main_topics"
+      "next_stage" : "topic"
     },
     {
       "id": "software_used",
@@ -555,7 +555,7 @@
         "official email platform at webmail.stud.th-deg.de,",
         "the official online classrooms at iLearn.th-deg.de,",
         "and finally the Primuss Portal at www3.primuss.de.",
-        "Wanna learn aout the webmail platform first? Or do you have another question?"
+        "Wanna learn about the webmail platform first? Or do you have another question?"
       ],
       "options": ["webmail", "another_question"],
       "next_stage" : "software_subtopic"
@@ -595,7 +595,7 @@
         "What's up next, previously mentioned question? Or have you another one?"
       ],
       "options": ["another_question"],
-      "next_stage" : "main_topics"
+      "next_stage" : "topic"
     },
     {
     "id": "credit_transfer",
@@ -608,7 +608,7 @@
       "Do you need the official contact or another question?"
     ],
     "options": ["official_contact", "another_question"],
-    "next_stage": "main_topics"
+    "next_stage": "topic"
     },
     {
     "id": "program_change",
@@ -622,7 +622,7 @@
       "Need contact info or another question?"
     ],
     "options": ["official_contact", "another_question"],
-    "next_stage": "main_topics"
+    "next_stage": "topic"
     },
     {
     "id": "student_id_card",
@@ -636,7 +636,7 @@
         "Need contact info or another question?"
     ],
     "options": ["official_contact", "another_question"],
-    "next_stage": "main_topics"
+    "next_stage": "topic"
     },
     {
       "id": "official_contact",
@@ -648,7 +648,7 @@
         "Do you have other questions?"
       ],
       "options": ["another_question"],
-      "next_stage" : "main_topics"
+      "next_stage" : "topic"
     },
     {
       "id": "exam_registration",
@@ -663,7 +663,7 @@
         "You may ask me another question about previously mentioned topics now!"
       ],
       "options": ["another_question"],
-      "next_stage" : "main_topics"
+      "next_stage" : "topic"
     },
     {
       "id": "mensa",
@@ -676,7 +676,7 @@
         "Wanna ask about the student ID card? Or are you curious now about the fees. Another question is also acceptable."
       ],
       "options": ["student_id_card", "tuition_service_fees", "another_question"],
-      "next_stage" : "main_topics"
+      "next_stage" : "topic"
     },
         {
       "id": "wifi",
@@ -689,7 +689,7 @@
         "Got another question? You can ask previously mentioned ones if you didn't get the chance to request it."
       ],
       "options": ["another_question"],
-      "next_stage" : "main_topics"
+      "next_stage" : "topic"
     }
   ]
 }
