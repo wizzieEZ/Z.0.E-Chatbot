@@ -15,18 +15,31 @@
     width: 700px;
     background-color: #ffffff;
     border-top: 1px solid #eef1ef;
+    align-items: flex-end;
+    padding: 8px;
 }
 
 .message-input {
     flex-grow: 1;
     height: 56px;
+    max-height: 120px;
+    font-family: inherit;
     font-size: 15px;
     border: none;
     outline: none;
-    padding: 0 16px;
+    resize: none;
+    padding: 10px 16px;
+    overflow-y: auto;
+    scrollbar-width: none;
+    -ms-overflow-style: none;
     color: #4a4e4c;
     background-color: #ffffff;
 }
+
+.message-input::-webkit-scrollbar {
+    display: none;
+}
+
 .send-button {
     height: 56px;
     font-size: 15px;
@@ -117,7 +130,7 @@ body {
     list-style: none;
     padding: 10px 14px;
     margin: 8px 16px;
-    max-width: 280px;
+    max-width: 75%;
     font-size: 15px;
     line-height: 1.4;
     word-wrap: break-word;
@@ -194,4 +207,24 @@ body {
     display: flex;
     justify-content: center;
     align-items: center;
+}
+
+@media (max-width: 768px) {
+    .message-container {
+        width: 100vw;
+        height: calc(100vh - 140px);
+        border-radius: 0;
+        border-left: none;
+        border-right: none;
+    }
+
+    .message-form {
+        width: 100vw;
+    }
+
+    .main {
+        border-radius: 0;
+        width: 100vw;
+        min-height: 100vh;
+    }
 }
