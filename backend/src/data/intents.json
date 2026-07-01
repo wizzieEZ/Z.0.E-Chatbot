@@ -531,7 +531,7 @@
         "Do you have a new question or would you like me to brief you through city life again?"
       ],
       "options": ["city_life", "another_question"],
-      "next_stage" : "main_topics"
+      "next_stage" : "topic"
     },
     {
       "id": "classroom_designate",
@@ -555,7 +555,7 @@
         "official email platform at webmail.stud.th-deg.de,",
         "the official online classrooms at iLearn.th-deg.de,",
         "and finally the Primuss Portal at www3.primuss.de.",
-        "Wanna learn aout the webmail platform first? Or do you have another question?"
+        "Wanna learn about the webmail platform first? Or do you have another question?"
       ],
       "options": ["webmail", "another_question"],
       "next_stage" : "software_subtopic"
@@ -608,7 +608,7 @@
       "Do you need the official contact or another question?"
     ],
     "options": ["official_contact", "another_question"],
-    "next_stage": "main_topics"
+    "next_stage": "topic"
     },
     {
     "id": "program_change",
@@ -622,7 +622,7 @@
       "Need contact info or another question?"
     ],
     "options": ["official_contact", "another_question"],
-    "next_stage": "main_topics"
+    "next_stage": "topic"
     },
     {
     "id": "student_id_card",
@@ -636,7 +636,7 @@
         "Need contact info or another question?"
     ],
     "options": ["official_contact", "another_question"],
-    "next_stage": "main_topics"
+    "next_stage": "topic"
     },
     {
       "id": "official_contact",
@@ -676,7 +676,7 @@
         "Wanna ask about the student ID card? Or are you curious now about the fees. Another question is also acceptable."
       ],
       "options": ["student_id_card", "tuition_service_fees", "another_question"],
-      "next_stage" : "main_topics"
+      "next_stage" : "topic"
     },
         {
       "id": "wifi",
