@@ -208,7 +208,7 @@ body {
     justify-content: center;
     align-items: center;
 }
-<<<<<<< HEAD
+
 
 @media (max-width: 768px) {
     .message-container {
@@ -229,7 +229,7 @@ body {
         min-height: 100vh;
     }
 }
-=======
+
 @keyframes fadeInScale {
   from {
     opacity: 0;
@@ -268,4 +268,3 @@ body {
 .feedback {
   animation: fadeIn 0.3s ease-in;
 }
->>>>>>> 56e3ec2e1411b04def646849b2f9403e49f292bc
