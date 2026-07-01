@@ -11,8 +11,10 @@ function MessageContainer({ messages, typingStatus }) {
         return (
           <li key = {index} className = {isBot ? "message-left" : "message-right"}>
             <p className = "message">
-              {msg.text}
-              <span>
+              {msg.text.split('\n').map((line, i) => (
+                <span key={i}>{line}<br/></span>
+              ))}
+              <span className="msg-timestamp">
                 {msg.sender} ⚫ {msg.timestamp || 'Just now'}
               </span>
             </p>

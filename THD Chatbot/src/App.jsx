@@ -21,7 +21,7 @@ function App() {
   const messagesEndRef = useRef(null)
 
   useEffect(() => {
-  const newSocket = io('http://localhost:5000')
+  const newSocket = io()
   setSocket(newSocket)
 
   newSocket.on('connect', () => {
@@ -83,7 +83,7 @@ function App() {
         <input
           type="text"
           className="name-input"
-          value="BOT🤖"
+          value="Z.O.E"
           maxLength="20"
           readOnly
         />
