@@ -6,6 +6,7 @@
     {
       "id": "another_question",
       "stage": "main_topics",
+      "keywords": ["yes", "another", "another question", "other questions", "another questions"],
       "responses": [
         ["You can ask me lots of questions! You can ask me about topics related to application processes, housing, job market, visa process, tuition/service fees, campus locations, city life, software used, credit transfer, changing programs, student ID card, Mensa, Wifi/network, exam registration and official contacts."],
         ["Sure! What's next? application processes, housing, job market, visa process, tuition/service fees, campus locations, city life, software used, credit transfer, changing programs, student ID card, Mensa, Wifi/network, exam registration and official contacts."],
@@ -29,16 +30,18 @@
     },
     {
         "id": "soft_fallback",
+        "keywords": [],
         "response": [
           "Sorry, I didn't quite get that. Could you try again, only say it a little differently?"
         ]
       },
     {
       "id": "hard_fallback",
+      "keywords": [],
       "response": [
         "I'm really sorry about this, but I don't understand what you want.",
         "Let's start over from the beginning.",
-        "Welcome ! Are you an existing student at THD or do you plan to apply here in the future?"
+        "Type 'hi' or greet me to start!"
       ],
       "next_stage" : "start"
     }
@@ -331,7 +334,7 @@
     {
       "id": "student_accommodation",
       "stage": "housing_subtopic",
-      "keywords": ["student housing" , "student accommodation"],
+      "keywords": ["student housing" , "student accommodation", "student"],
       "response":[
         "Here are some of the student housing options in Deggendorf:",
         "Wohnheim Bahnhofstraße, Wohnheim Finkenhof (Detterstraße, Untere Himmelreichstraße, Frauenstraße (Finkenhof).",
@@ -367,7 +370,7 @@
         "Now, would you like to learn about housing websites where you can look for accommodations, or would you like to ask another question?"
       ],
       "options":["housing_websites","another_question"],
-      "next_stage" : "topic"
+      "next_stage" : "housing_subtopic"
     },
         {
       "id": "housing_websites",
@@ -379,7 +382,7 @@
         "Now would you like to ask another question?"
       ],
       "options": ["another_question"],
-      "next_stage" : "main_topics"
+      "next_stage" : "topic"
     },
     {
       "id": "visa_process",
@@ -409,7 +412,7 @@
         "Basically, you deposit a fixed minimum amount before the visa; after arrival you can withdraw only a limited amount per month so the funds last for the intended duration.",
         "Here are some widely chosen providers for blocked account:",
         "(Expatrio, Fintiba, Coracle, Studely, Sparkasse)",
-        "Now would you prefer we go through the requirements for Health Insurance next? Or do you wanna know more about visas for family members?",
+        "Now would you prefer to know about Health Insurance next? Or do you wanna know more about family visa?",
         "If you want to ask questions about both (or a 3rd option from a previous response), just pick one and prompt me on the other after I complete my response."
       ],
       "options": ["health_insurance", "family_visa"],
@@ -499,12 +502,12 @@
     {
       "id": "uni_rep",
       "stage": "campus_subtopic",
-      "keywords": ["reputation", "ranking", "university ranking", "uni ranking", "uni rankings", "campus ranking", "campus ranking"],
+      "keywords": ["reputation", "ranking", "university ranking", "uni ranking", "uni rankings", "campus ranking", "campus ranking", "rankings"],
       "response": [
         "For TH Deggendorf, they're hosting the next WURI (World's Universities with Real Impact) due to impressive rankings in it.",
         "For TH Pfarrkirchen, they're entirely english-speaking and ranked 14th in WURI, category 'Kosten-Nutzen-Management'.",
         "For TH Cham, they specialize in mechatronics and culture-technology integration, ranking 9th in WURI for 'Tech Development and Application.",
-        "You can ask me about any previously mentioned topics now. Or would you like to ask another question?"
+        "Would you like to ask another question?"
       ],
       "options": ["another_question"],
       "next_stage" : "topic"
@@ -516,7 +519,7 @@
       "response": [
         "Deggendorf is a beautiful, student-friendly university town located right on the Danube river, known as the Gateway to the Bavarian Forest.",
         "The campus has a vibrant international community, lots of university sports (Hochschulsport), and great outdoor activities like hiking and skiing nearby.",
-        "Would you like to know about 'safety' in our city, or would you like to go back to another question?"
+        "Would you like to know about 'safety' in our city, or would you like to ask another question?"
       ],
       "options": ["safety", "another_question"],
       "next_stage" : "qol_subtopic"
@@ -592,7 +595,7 @@
       "response": [
         "Primuss is a pretty important website, used to make payments, monitor exam results + registration, change personal details etc.",
         "It's basically where you maintain your identity as a student there.",
-        "What's up next, previously mentioned question? Or have you another one?"
+        "What's up next? Do you have you another question?"
       ],
       "options": ["another_question"],
       "next_stage" : "topic"
@@ -613,7 +616,7 @@
     {
     "id": "program_change",
     "stage": "topic",
-    "keywords": ["change program", "switch program", "change degree", "switch major", "change course", "program transfer"],
+    "keywords": ["change program", "switch program", "change degree", "switch major", "change course", "program transfer","changing programs"],
     "response": [
       "Switching programs is possible but depends on a few things.",
       "You'll need to talk to your program coordinator and the admissions office.",
@@ -641,11 +644,11 @@
     {
       "id": "official_contact",
       "stage": "topic",
-      "keywords": ["real person", "official contact", "manager", "unanswered", "unresolved"],
+      "keywords": ["real person", "official contact", "manager", "unanswered", "unresolved","contact info"],
       "response": [
         "I'm sorry I wasn't able to help you in that aspect. Here are some helpful contacts that can assist you further:",
         "Send them an email at welcome@th-deg.de or call the main desk at +49 991 3615-0.",
-        "Do you have other questions?"
+        "Do you have another questions?"
       ],
       "options": ["another_question"],
       "next_stage" : "topic"

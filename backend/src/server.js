@@ -20,6 +20,7 @@ function getSession(socketID){
             context : {},
             fallbackCount : 0,
             responseCount : {}, // counts the number of responses given
+            lastIntentID: null
         })
     }
     return sessions.get(socketID)
@@ -81,12 +82,16 @@ io.on("connection", (socket) => { // socket connection
             return
         }
         let intent = bestIntent(normalize(data),session.stage)
+        if(intent && session.lastIntentID === intent.id && !["greeting", "soft_fallback", "hard_fallback"].includes(intent.id) ){ // the bot does not output the same response back to back
+            session.lastIntentID = intent.id
+        }
 
         if(!intent) { // we find no matching intent
             session.fallbackCount++ // increment the fallback count
             let fallbackType = ""
-            if (session.fallbackCount > 2) { // trigger hard fallback
+            if (session.fallbackCount > 3) { // trigger hard fallback
                 fallbackType = "hard_fallback"
+                session.fallbackCount = 0
                 intent = intentID(fallbackType)
             } else {
                 fallbackType = "soft_fallback" // trigger soft fallback
@@ -101,6 +106,7 @@ io.on("connection", (socket) => { // socket connection
             console.log(`Updated context for ${socket.id}:`,session.context) // log the context
         }
         session.stage=intent.next_stage ? intent.next_stage: session.stage
+        session.lastIntentID = intent.id
         const answer = getResponses(intent, session) // getting the appropriate response
         socket.emit("answer",answer) // emit the response over the socket
     })
