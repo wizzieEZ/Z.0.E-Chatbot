@@ -6,7 +6,7 @@
     {
       "id": "another_question",
       "stage": "main_topics",
-      "response": [
+      "responses": [
         ["You can ask me lots of questions! You can ask me about topics related to application processes, housing, job market, visa process, tuition/service fees, campus locations, city life, software used, credit transfer, changing programs, student ID card, Mensa, Wifi/network, exam registration and official contacts."],
         ["Sure! What's next? application processes, housing, job market, visa process, tuition/service fees, campus locations, city life, software used, credit transfer, changing programs, student ID card, Mensa, Wifi/network, exam registration and official contacts."],
         ["Happy to keep going. Still covering: application processes, housing, job market, visa process, tuition/service fees, campus locations, city life, software used, credit transfer, changing programs, student ID card, Mensa, Wifi/network, exam registration and official contacts."],
