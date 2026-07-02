@@ -10,7 +10,7 @@ import ExportButton from './ExportButton'
 function App() {
   const [messages, setMessages] = useState([
     {
-      text: 'Hello! How can I help you today?',
+      text: 'Hello! How can I help you today? Type "hi" to start!',
       sender: 'BOT',
       timestamp: new Date().toLocaleTimeString()
     }
@@ -39,6 +39,10 @@ function App() {
 
   return () => newSocket.close()
 }, [])
+
+  useEffect(() => {
+    messagesEndRef.current?.scrollIntoView({ behavior: 'smooth' })
+  }, [messages])
 
   const handleReset = () => {
     setMessages([
@@ -90,8 +94,7 @@ function App() {
         <ExportButton messages={messages} />
       </div>
 
-      <MessageContainer messages={messages} typingStatus={typingStatus} />
-      <div ref={messagesEndRef} />
+      <MessageContainer messages={messages} typingStatus={typingStatus} messagesEndRef={messagesEndRef} />
 
       <form className="message-form" onSubmit={handleSend}>
         <MessageInput value={inputValue} onChange={setInputValue} />
