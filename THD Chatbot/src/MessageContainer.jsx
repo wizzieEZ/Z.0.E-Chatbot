@@ -1,6 +1,6 @@
 import React from 'react';
 
-function MessageContainer({ messages, typingStatus }) {
+function MessageContainer({ messages, typingStatus, messagesEndRef }) {
   return (
     <ul className = "message-container" id = "message-container">
 
@@ -29,6 +29,7 @@ function MessageContainer({ messages, typingStatus }) {
           </p>
         </li>
       )}
+      <div ref={messagesEndRef} />
     </ul>
   );
 }
