@@ -87,6 +87,7 @@ io.on("connection", (socket) => { // socket connection
         let intent = bestIntent(normalize(data),session.stage)
         if(intent && session.lastIntentID === intent.id && !["greeting", "soft_fallback", "hard_fallback"].includes(intent.id) ){ // the bot does not output the same response back to back
             session.lastIntentID = intent.id
+            intent = null // trigger fallback
         }
 
         if(!intent) { // we find no matching intent
