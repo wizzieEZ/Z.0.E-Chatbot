@@ -208,21 +208,38 @@ body {
 
 @media (max-width: 768px) {
     .message-container {
-        width: 100vw;
-        height: calc(100vh - 140px);
+        width: 100%;
+        height: auto;
         border-radius: 0;
         border-left: none;
         border-right: none;
+        flex: 1;
+        overflow-y: auto;
     }
 
     .message-form {
         width: 100vw;
+        flex-shrink: 0;
+        padding-bottom: env(safe-area-inset-bottom);
     }
 
     .main {
         border-radius: 0;
         width: 100vw;
-        min-height: 100vh;
+        display: flex;
+        flex-direction: column;
+        height: 100dvh;
+        min-height: unset;
+        overflow: hidden;
+    }
+    .reset-button, .export-button {
+        padding: 6px 8px;
+        font-size: 11px;
+    }
+
+    .name-input {
+        font-size: 16px;
+        margin: 0 6px;
     }
 }
 
