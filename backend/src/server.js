@@ -11,8 +11,8 @@ const intents = JSON.parse(fs.readFileSync(intentPath, "utf-8")) // import the i
 const {normalize, intentID, bestIntent} = require("./IntentMatcher") // import the functions defined in the intent matcher
 
 app.use(express.static(path.join(__dirname, "dist"))) // serving the frontend
-app.get('*', (req, res) => {
-    res.sendFile(path.join(__dirname,"dist","index.html"))
+app.get('/{*splat}', (req, res) => {
+    res.sendFile(path.join(__dirname, "dist", "index.html"))
 })
 // stores sessions for each socket/user.
 const sessions= new Map()
