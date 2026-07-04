@@ -14,5 +14,8 @@ npm-debug.log*
 
 Thumbs.db
 
+dist/
+
+backend/src/dist
 
 build
