@@ -1,68 +1,50 @@
+require('dotenv').config();
+const {OpenAI}=require('openai')
+const openai = new OpenAI({
+    apiKey: process.env.OPENAI_API_KEY
+})
 const express = require('express')
 const app = express()
 const http = require("http")
 const path = require("path")
+const fs = require('fs')
 const server = http.createServer(app)
 const { Server } = require("socket.io")
-const fs = require("fs")
 const io = new Server(server)
-const intentPath=path.join(__dirname,"data","intents.json") // import the intents path
-const intents = JSON.parse(fs.readFileSync(intentPath, "utf-8")) // import the intents
-const {normalize, intentID, bestIntent} = require("./IntentMatcher") // import the functions defined in the intent matcher
+const intentsData = fs.readFileSync(path.join(__dirname, 'data/intents.json'), 'utf8');
+
+// this is a knowledge base that instructs the ai to read the intents file and answer from there.
+const knowledge = `
+You are ZOE, a student advisor for TH Deggendorf. 
+Keep answers brief and always steer the conversation by asking a follow-up question.
+
+CRITICAL RULE: You must only answer questions using the information provided in the JSON below. If a topic is not covered in this data, tell the user you dont know and offer to help with one of the main topics.
+
+OFFICIAL INTENT DATA (JSON format):
+${intentsData}
+`
 
 app.use(express.static(path.join(__dirname, "dist"))) // serving the frontend
 app.get('/{*splat}', (req, res) => {
     res.sendFile(path.join(__dirname, "dist", "index.html"))
 })
 // stores sessions for each socket/user.
+// NOTE : 'role' and 'content' are reserved by openai and not arbitrary variables
 const sessions= new Map()
 function getSession(socketID){
     if (!sessions.has(socketID)){
         sessions.set(socketID,{
-            stage:"start", // default stage
-            context : {},
-            fallbackCount : 0,
-            responseCount : {}, // counts the number of responses given
-            lastIntentID: null
+
+            messages:[
+                {
+                    role:"system", // the AI has the role 'system'(this is reserved for openai and not just a made up thing
+                    content: knowledge // storing the database
+                }
+            ],
         })
+
     }
     return sessions.get(socketID)
-}
-// array which stores the prefixes to previously visited topics, we do this so as to not repeat exactly the same response
-const repeatPrefixes = [
-    "As we talked before, ",
-    "Just to remind you, ",
-    "As we already covered, ",
-    "To recap, ",
-    "Like stated before, ",
-    "As previously discussed, ",
-    "If you recall, ",
-    "As mentioned earlier, "
-]
-// function which returns the desired response for an intent
-// NOTE: only the 'another question' intent has the property 'responses' others have  property 'response'
-function getResponses(intent,session){
-    // initializing the hit counter of the specific intent
-    if (session.responseCount[intent.id] === undefined){
-        session.responseCount[intent.id] = 0
-    }
-    // handling the case if the intent is 'another question'
-   if(intent.responses) {
-       let count = session.responseCount[intent.id]
-       let variants = intent.responses // array which stores all variants of the 'another question' intent response
-       let index = count % variants.length // rotate through the variants
-       session.responseCount[intent.id] = count + 1 // update the count
-       return variants[index].join("\n")
-   }
-   // handling the regular intents like housing, job market, etc
-   let regularResponse = intent.response.join("\n")
-    // we are checking if this intent has been visited before in this session
-    if (session.responseCount[intent.id] > 0 && !["greeting", "soft_fallback", "hard_fallback"].includes(intent.id)){
-        let prefixIndex = (session.responseCount[intent.id] - 1) % repeatPrefixes.length // rotate through the prefixes so as to prevent repetition of responses
-        regularResponse = repeatPrefixes[prefixIndex] + regularResponse // append the prefix and the actual response
-    }
-    session.responseCount[intent.id] +=1
-    return regularResponse
 }
 
 io.on("connection", (socket) => { // socket connection
@@ -72,47 +54,33 @@ io.on("connection", (socket) => { // socket connection
         console.log(`disconnect ${socket.id} due to ${reason}`)  // print the reason of disconnection on the console
     })
 
-    socket.on("question", (data) => {
-        console.log("received question:", data)// print the question from the frontend on the console
-        const session=getSession(socket.id) // store session per socket connection
-        if (data ==="reset"){ // reset the backend context as a result of pressing the reset button on the frontend
-            sessions.set(socket.id,{
-                stage:"start",
-                context : {},
-                fallbackCount : 0,
-                responseCount : {},
-            })
-            return
-        }
-        let intent = bestIntent(normalize(data),session.stage)
-        if(intent && session.lastIntentID === intent.id && !["greeting", "soft_fallback", "hard_fallback"].includes(intent.id) ){ // the bot does not output the same response back to back
-            session.lastIntentID = intent.id
-            intent = null // trigger fallback
-        }
+    socket.on("question", async (data) => {
+       if(data === "reset"){
+           sessions.delete(socket.id) // delete all the memory when reset is pressed
+           return
 
-        if(!intent) { // we find no matching intent
-            session.fallbackCount++ // increment the fallback count
-            let fallbackType = ""
-            if (session.fallbackCount > 3) { // trigger hard fallback
-                fallbackType = "hard_fallback"
-                session.fallbackCount = 0
-                intent = intentID(fallbackType)
-            } else {
-                fallbackType = "soft_fallback" // trigger soft fallback
-                intent = intentID(fallbackType)
-            }
+       }
+       const session = getSession(socket.id)
+        session.messages.push({
+            role:"user", // the user typing the questions
+            content: data // the user's question
+        })
+        try{
+           const wait = await openai.chat.completions.create({
+               model:"gpt-5.4-mini",
+               messages: session.messages // storing all the messages sent
+           })
+            const answer = wait.choices[0].message.content // AI answer
+            session.messages.push({
+                role:"assistant",
+                content:answer
+            })
+            socket.emit("answer", answer)
         }
-        else{
-            session.fallbackCount=0
-        }
-        if (intent.context_updates) {
-            session.context = {...session.context, ...intent.context_updates} // update the context
-            console.log(`Updated context for ${socket.id}:`,session.context) // log the context
-        }
-        session.stage=intent.next_stage ? intent.next_stage: session.stage
-        session.lastIntentID = intent.id
-        const answer = getResponses(intent, session) // getting the appropriate response
-        socket.emit("answer",answer) // emit the response over the socket
+       catch(err){
+           console.log(err)
+           socket.emit("answer", "Sorry, I'm unable to answer right now. Please try again. ")
+       }
     })
 })
 
