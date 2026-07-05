@@ -47,7 +47,7 @@ function App() {
   const handleReset = () => {
     setMessages([
       {
-        text: 'Hello! How can I help you today?',
+        text: 'Hello! How can I help you today? Type "hi" to start!',
         sender: 'BOT',
         timestamp: new Date().toLocaleTimeString()
       }
