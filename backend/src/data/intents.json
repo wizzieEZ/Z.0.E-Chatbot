@@ -644,7 +644,7 @@
     {
       "id": "official_contact",
       "stage": "topic",
-      "keywords": ["real person", "official contact", "manager", "unanswered", "unresolved","contact info"],
+      "keywords": ["real person", "official contact", "manager", "unanswered", "unresolved","contact info","official contacts"],
       "response": [
         "I'm sorry I wasn't able to help you in that aspect. Here are some helpful contacts that can assist you further:",
         "Send them an email at welcome@th-deg.de or call the main desk at +49 991 3615-0.",
