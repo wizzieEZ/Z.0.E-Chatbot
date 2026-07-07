@@ -691,7 +691,7 @@
       "options": ["another_question"],
       "next_stage" : "topic"
     },
-        {
+    {
       "id": "transport",
       "stage": "topic",
       "keywords": ["transport", "bus", "train"],
@@ -700,6 +700,20 @@
         "A bike's the cheaper way to navigate Deggendorf. You can buy a 2nd-hand bike from the local Fahrradshop opposite of the church.",
         "Take precautions on the laws. Riding at night without working lights, and riding on the sidewalk will result in police fines.",
         "Got another question? You can ask previously mentioned ones if you didn't get the chance to request it."
+      ],
+      "options": ["another_question"],
+      "next_stage" : "topic"
+    },
+        {
+      "id": "waste_management",
+      "stage": "topic",
+      "keywords": ["garbage", "waste management", "trash", "recycle", "bottle deposit", "pfand", "mülltrennung"],
+      "response": [
+        "Germany's waste management is a bit more complex. We'll go through the colours of their bins, their Pfand bottle deposit system, and even the seperate glass recycling bins.",
+        "First. There's 4 colours of bins, Blue for paper and cardboard, Yellow for packaging, Brown for organic waste, and black for everything else.",
+        "Next, there's the Pfand system. Some bottles with special logos allow returning them after use for some small change.",
+        "Lastly, there's glass recycling that differs according to glass colour.",
+        "Got another question? Remember, asking me about any previously mentioned ones is accepted too. (but repeating... no promises)"
       ],
       "options": ["another_question"],
       "next_stage" : "topic"
