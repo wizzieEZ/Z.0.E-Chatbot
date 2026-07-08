@@ -707,21 +707,62 @@
       "options": ["another_question"],
       "next_stage" : "topic"
     },
-        {
+    {
       "id": "waste_management",
       "stage": "topic",
-      "keywords": ["garbage", "waste management", "trash", "recycle", "bottle deposit", "pfand", "mülltrennung"],
+      "keywords": ["garbage", "waste management", "trash", "recycle", "mülltrennung"],
       "response": [
         "Germany's waste management is a bit more complex. We'll go through the colours of their bins, their Pfand bottle deposit system, and even the seperate glass recycling bins.",
         "First. There's 4 colours of bins, Blue for paper and cardboard, Yellow for packaging, Brown for organic waste, and black for everything else.",
         "Next, there's the Pfand system. Some bottles with special logos allow returning them after use for some small change.",
         "Lastly, there's glass recycling that differs according to glass colour.",
-        "Got another question? Remember, asking me about any previously mentioned ones is accepted too."
+        "Got another question? Or would you like to get started on the multi-colored bins first?"
+      ],
+      "options": ["bin_colorr", "another_question"],
+      "next_stage" : "waste_subtopic"
+    },
+    {
+      "id": "bin_color",
+      "stage": "waste_subtopic",
+      "keywords": ["bin colour", "bin color", "colour of bin", "colour of garbage bin", "color of bin", "colour of garbage bin", "color", "colour"],
+      "response": [
+        "Germany's bins are color-coded, and failing to sort the trash properly may result in garbage collectors refusing to collect them (sometimes even fines)!",
+        "First off, blue. For paper and cardboard. No grease or smears or impurities on it. That means no, the greasy pizza box does not go in there.",
+        "Next, yellow. This is a rarer one. Packaging, quite broad. Plastic wrappers, empty shampoo bottles, tin cans, aluminium foil, and milk/juice cartons (Tetra Paks).",
+        "Then you got brown, for organic waste. Whatever that's biodegradable. Mostly food leftovers.",
+        "Finally, black/grey. Residual waste. Anything else that doesn't fit above.",
+        "Got another question? Or would you like to move onto the Pfand system next?"
+      ],
+      "options": ["pfand", "another_question"],
+      "next_stage" : "waste_subtopic"
+    },
+    {
+      "id": "pfand",
+      "stage": "waste_subtopic",
+      "keywords": ["bottle deposit", "pfand"],
+      "response": [
+        "In Germany, you pay a deposit (Pfand) on almost every bottle or can you buy.", 
+        "You only get that money back if you return the empty container to a supermarket.",
+        "Depending on the container, you get paid differently. Just remember not to crush the bottles. You get a receipt called Pfandbon at the end. Acts as a coupon.",
+        "Got another question? Or shall we go through Glass recycling lastly?"
+      ],
+      "options": ["glass_recycle", "another_question"],
+      "next_stage" : "waste_subtopic"
+    },
+    {
+      "id": "glass_recycle",
+      "stage": "waste_subtopic",
+      "keywords": ["recycle glass", "glass recycle"],
+      "response": [
+        "Glass that does not have a Pfand deposit on it (like wine bottles, olive oil bottles, or jam jars) must be taken to public glass containers located around the city.", 
+        "The giant public bins are separated by color: White/Clear (Weißglas), Green (Grünglas), and Brown (Braunglas). If a bottle is blue or an odd color, it goes into the Green bin.",
+        "It is strictly forbidden by law to throw glass into these containers on Sundays, public holidays, or late at night (usually between 8:00 PM and 7:00 AM).", 
+        "This violates the German quiet hours (Ruhezeit), and angry neighbors will absolutely yell at students for doing this.",
+        "Got another question? You may ask me about any previous ones we've missed, too."
       ],
       "options": ["another_question"],
       "next_stage" : "topic"
-    }, 
-
+    },
     {
     "id": "hochschulsport",
     "stage": "topic",
