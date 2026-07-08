@@ -720,6 +720,66 @@
       ],
       "options": ["another_question"],
       "next_stage" : "topic"
-    }
+    }, 
+
+    {
+    "id": "hochschulsport",
+    "stage": "topic",
+    "keywords": ["hochschulsport", "university sports", "sports program", "gym", "sports courses", "sports"],
+    "response": [
+      "Hochschulsport is THD's university sports program, and honestly it's one of the best perks of being a student here.",
+      "Courses range from football and volleyball to yoga and skiing trips in the Bavarian Forest, most for free or at student friendly prices.",
+      "You sign up for them on iLearn. Fair warning, the popular ones like football fill up within minutes, so set a reminder.",
+      "Got another question?"
+    ],
+    "options": ["another_question"],
+    "next_stage": "topic"
+  }, 
+
+  {
+    "id": "library",
+    "stage": "topic",
+    "keywords": ["library", "bibliothek", "borrow books", "study room", "printing", "print"],
+    "response": [
+      "The university library's open on weekdays, plenty of quiet spots if you actually need to focus for once.",
+      "You can borrow books, journals, even laptops with your student ID, just return them on time or the late fees add up.",
+      "Got another question in mind?"
+    ],
+    "options": ["another_question"],
+    "next_stage": "topic"
+  }, 
+
+  {
+    "id": "part_time_work",
+    "stage": "topic",
+    "keywords": ["part time work", "part-time job", "work hours", "how many hours can i work", "student job limit", "working while studying", "120 days"],
+    "response": [
+      "As an international student, you're allowed to work 120 full days or 240 half days per year without needing extra permission.",
+      "Werkstudent (working student) roles tend to be the best fit since they're built around a semester schedule rather than fighting against it.",
+      "Going over the day limit isn't a great idea though, it can mess with your visa status and health insurance.",
+      "Wanna know more about the job market or job portals? Or do you have another question?"
+    ],
+    "options": ["job_market", "job_portal", "another_question"],
+    "next_stage": "topic"
+  },
+
+  {
+    "id": "grading_system",
+    "stage": "topic",
+    "keywords": ["grading system", "grades", "grading scale", "ects", "ects credits", "credit points", "notensystem"],
+    "response": [
+      "Germany uses a grading scale from 1.0 to 5.0, where 1.0 is the best possible grade and 5.0 means you've failed.",
+      "Confusing at first if you're used to letter grades or percentages, but you get used to it fast.",
+      "Modules are also measured in ECTS credits. You'll need 180 for a Bachelor's, and 90 to 120 depending on the Master's program.",
+      "Anything below a 4.0 counts as passing, so don't panic over a 3.7!",
+      "Got another question?"
+    ],
+    "options": ["another_question"],
+    "next_stage": "topic"
+  }
+
   ]
 }
+
+
+
