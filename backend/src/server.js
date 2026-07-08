@@ -81,6 +81,7 @@ io.on("connection", (socket) => { // socket connection
                 context : {},
                 fallbackCount : 0,
                 responseCount : {},
+                lastIntentID : null
             })
             return
         }
