@@ -6,7 +6,7 @@
     2.stage : the stage of the intent.
     3.keywords: an array which contains the keywords for that intent.
     4.response : an array containing the responses for that intent.
-    5. options : possible next intents.
+    5.options : possible next intents.
     6.next_stage: the next stage of the state.
     7.context_updates(optional) : update the context of the conversation.
 

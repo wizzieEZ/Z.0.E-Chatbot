@@ -5,7 +5,7 @@ Welcome to Z.O.E, an intelligent chatbot that helps you with THD  related topics
 ### Requirements:
     1. Make sure have the latest version of node.js, preferably v24.14.1.
     2. You must have the node packet manager(npm) installed.
-### Installation:
+### Installation & Usage:
 1. Clone the git repository on your computer.
 
 2. Make sure you are on the **main** branch, you can use this command:
