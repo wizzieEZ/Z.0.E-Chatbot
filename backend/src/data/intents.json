@@ -758,6 +758,21 @@
     ],
     "options": ["job_market", "job_portal", "another_question"],
     "next_stage": "topic"
+  },
+
+  {
+    "id": "grading_system",
+    "stage": "topic",
+    "keywords": ["grading system", "grades", "grading scale", "ects", "ects credits", "credit points", "notensystem"],
+    "response": [
+      "Germany uses a grading scale from 1.0 to 5.0, where 1.0 is the best possible grade and 5.0 means you've failed.",
+      "Confusing at first if you're used to letter grades or percentages, but you get used to it fast.",
+      "Modules are also measured in ECTS credits. You'll need 180 for a Bachelor's, and 90 to 120 depending on the Master's program.",
+      "Anything below a 4.0 counts as passing, so don't panic over a 3.7!",
+      "Got another question?"
+    ],
+    "options": ["another_question"],
+    "next_stage": "topic"
   }
 
   ]
