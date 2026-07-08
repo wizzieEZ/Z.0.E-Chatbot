@@ -744,6 +744,20 @@
     ],
     "options": ["another_question"],
     "next_stage": "topic"
+  }, 
+
+  {
+    "id": "part_time_work",
+    "stage": "topic",
+    "keywords": ["part time work", "part-time job", "work hours", "how many hours can i work", "student job limit", "working while studying", "120 days"],
+    "response": [
+      "As an international student, you're allowed to work 120 full days or 240 half days per year without needing extra permission.",
+      "Werkstudent (working student) roles tend to be the best fit since they're built around a semester schedule rather than fighting against it.",
+      "Going over the day limit isn't a great idea though, it can mess with your visa status and health insurance.",
+      "Wanna know more about the job market or job portals? Or do you have another question?"
+    ],
+    "options": ["job_market", "job_portal", "another_question"],
+    "next_stage": "topic"
   }
 
   ]
