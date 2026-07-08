@@ -717,6 +717,37 @@
       ],
       "options": ["another_question"],
       "next_stage" : "topic"
-    }
+    }, 
+
+    {
+    "id": "hochschulsport",
+    "stage": "topic",
+    "keywords": ["hochschulsport", "university sports", "sports program", "gym", "sports courses", "sports"],
+    "response": [
+      "Hochschulsport is THD's university sports program, and honestly it's one of the best perks of being a student here.",
+      "Courses range from football and volleyball to yoga and skiing trips in the Bavarian Forest, most for free or at student friendly prices.",
+      "You sign up for them on iLearn. Fair warning, the popular ones like football fill up within minutes, so set a reminder.",
+      "Got another question?"
+    ],
+    "options": ["another_question"],
+    "next_stage": "topic"
+  }, 
+
+  {
+    "id": "library",
+    "stage": "topic",
+    "keywords": ["library", "bibliothek", "borrow books", "study room", "printing", "print"],
+    "response": [
+      "The university library's open on weekdays, plenty of quiet spots if you actually need to focus for once.",
+      "You can borrow books, journals, even laptops with your student ID, just return them on time or the late fees add up.",
+      "Got another question in mind?"
+    ],
+    "options": ["another_question"],
+    "next_stage": "topic"
+  }
+
   ]
 }
+
+
+
