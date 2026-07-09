@@ -793,7 +793,7 @@
     {
       "id": "glass_recycle",
       "stage": "waste_subtopic",
-      "keywords": ["recycle glass", "glass recycle","recycling glass"],
+      "keywords": ["recycle glass", "glass recycle", "recycling glass", "glass recycling"],
       "response": [
         "Glass that does not have a Pfand deposit on it (like wine bottles, olive oil bottles, or jam jars) must be taken to public glass containers located around the city.", 
         "The giant public bins are separated by color: White/Clear (Weißglas), Green (Grünglas), and Brown (Braunglas). If a bottle is blue or an odd color, it goes into the Green bin.",
