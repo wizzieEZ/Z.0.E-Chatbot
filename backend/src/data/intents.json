@@ -316,13 +316,13 @@
         "arbeitsagentur.de: Official government job portal.",
         "Would you like to ask another question or would you like to know about part-time work?"
       ],
-      "options":["another_question"],
-      "next_stage": "topic"
+      "options":["part_time_work", "another_question"],
+      "next_stage": "job_market_subtopic"
     },
     {
       "id": "part_time_work",
       "stage": "job_market_subtopic",
-      "keywords": ["part time work", "part-time job", "work hours", "how many hours can i work", "student job limit", "working while studying", "120 days","part time job"],
+      "keywords": ["part time work", "part-time job", "work hours", "how many hours can i work", "student job limit", "working while studying", "120 days","part time job", "part-time work"],
       "response": [
         "As an international student, you're allowed to work 120 full days or 240 half days per year without needing extra permission.",
         "Werkstudent (working student) roles tend to be the best fit since they're built around a semester schedule rather than fighting against it.",
@@ -621,7 +621,7 @@
       "Transferring credits is possible but it's a process.",
       "You'll need to submit your previous course syllabi, transcripts, and module descriptions to the examination office or the specific subject's lecturer.",
       "They'll evaluate each course individually. It's best to discuss this with your program coordinator first.",
-      "Do you need the official contact or another question?"
+      "Do you need the official contact? Or another question?"
     ],
     "options": ["official_contact", "another_question"],
     "next_stage": "topic"
@@ -705,7 +705,7 @@
         "Wanna get started on the Eduroam connection setup? Or have you got another question?"
       ],
       "options": ["eduroam", "another_question"],
-      "next_stage" : "topic"
+      "next_stage" : "wifi_subtopic"
     },
     {
       "id": "eduroam",
@@ -716,7 +716,7 @@
         "First, you need to download the official Eduroam CAT (Configuration Assistant Tool) app or installer for your specific device (Windows, Mac, iOS, Android).",
         "When prompted by the tool, select 'Technische Hochschule Deggendorf' as your institution.",
         "Your username must include the domain: Use the format: 'firstname.lastname@stud.th-deg.de' along with your standard Primuss password.",
-        "Do you want to know about the '@BayernWLAN' alternative, or ask another question?"
+        "Do you want to know about the 'BayernWLAN' alternative, or ask another question?"
       ],
       "options": ["bayern_wlan", "another_question"],
       "next_stage" : "wifi_subtopic"
@@ -726,11 +726,11 @@
       "stage": "wifi_subtopic",
       "keywords": ["bayern wlan", "bayern_wlan", "bayernwlan", "open wifi", "public wifi", "security risks"],
       "response": [
-        "@BayernWLAN is a free, open network. You don't need a password to join, you just accept the terms and conditions on the login page.",
+        "BayernWLAN is a free, open network. You don't need a password to join, you just accept the terms and conditions on the login page.",
         "However, because it is an open network, it is not encrypted.",
         "You should strictly avoid logging into banking sites, entering sensitive passwords, or sending private data while on this network unless you are using a secure VPN.",
         "If you need to do university work, always use Eduroam instead.",
-        "Ready for another question? Remember, you can choose any topic mentioned before."
+        "Ready for another question?"
       ],
       "options": ["another_question"],
       "next_stage" : "topic"
@@ -743,7 +743,7 @@
         "For transport, you have the option to buy a Deutschlandticket for monthly train access (does not extend to ICE, IC, EC etc.)",
         "A bike's the cheaper way to navigate Deggendorf. You can buy a 2nd-hand bike from the local Fahrradshop opposite of the church.",
         "Take precautions on the laws. Riding at night without working lights, and riding on the sidewalk will result in police fines.",
-        "Got another question? You can ask previously mentioned ones if you didn't get the chance to request it."
+        "Got another question?"
       ],
       "options": ["another_question"],
       "next_stage" : "topic"
@@ -844,7 +844,6 @@
     "options": ["another_question"],
     "next_stage": "topic"
   }
-
   ]
 }
 
