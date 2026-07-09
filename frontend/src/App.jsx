@@ -97,7 +97,7 @@ function App() {
       <MessageContainer messages={messages} typingStatus={typingStatus} messagesEndRef={messagesEndRef} />
 
       <form className="message-form" onSubmit={handleSend}>
-        <MessageInput value={inputValue} onChange={setInputValue} />
+        <MessageInput value={inputValue} onChange={setInputValue}  onSubmit={handleSend}/>
         <div className="v-divider"></div>
         <SendButton />
       </form>
