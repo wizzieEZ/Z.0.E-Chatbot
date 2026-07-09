@@ -314,7 +314,7 @@
         "Indeed.de: Large database containing internship roles.",
         "StepStone.de: Popular for corporate jobs, companies like Siemens and Bosch post student roles here.",
         "arbeitsagentur.de: Official government job portal.",
-        "Would you like to ask another question or would you like to know about part-time job?"
+        "Would you like to ask another question or would you like to know about part-time work?"
       ],
       "options":["another_question"],
       "next_stage": "topic"
