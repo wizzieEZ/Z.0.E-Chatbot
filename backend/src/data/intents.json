@@ -702,7 +702,35 @@
         "For network connectivity options for your device, you can connect to 'Eduroam' or 'BayernWLAN'",
         "Eduroam covers a wide network and beyond university grounds. It's secure (THD-managed) and has restrictions. Quite fast though.",
         "BayernWLAN is an open WiFi network. Take precautions when using it.",
-        "Got another question? You can ask previously mentioned ones if you didn't get the chance to request it."
+        "Wanna get started on the Eduroam connection setup? Or have you got another question?"
+      ],
+      "options": ["eduroam", "another_question"],
+      "next_stage" : "topic"
+    },
+    {
+      "id": "eduroam",
+      "stage": "wifi_subtopic",
+      "keywords": ["eduroam", "eduroam setup", "connect to eduroam", "eduroam configuration"],
+      "response": [
+        "To connect to Eduroam, you can't just type in your password directly like a home network.",
+        "First, you need to download the official Eduroam CAT (Configuration Assistant Tool) app or installer for your specific device (Windows, Mac, iOS, Android).",
+        "When prompted by the tool, select 'Technische Hochschule Deggendorf' as your institution.",
+        "Your username must include the domain: Use the format: 'firstname.lastname@stud.th-deg.de' along with your standard Primuss password.",
+        "Do you want to know about the '@BayernWLAN' alternative, or ask another question?"
+      ],
+      "options": ["bayern_wlan", "another_question"],
+      "next_stage" : "wifi_subtopic"
+    },
+    {
+      "id": "bayern_wlan",
+      "stage": "wifi_subtopic",
+      "keywords": ["bayern wlan", "bayern_wlan", "bayernwlan", "open wifi", "public wifi", "security risks"],
+      "response": [
+        "@BayernWLAN is a free, open network. You don't need a password to join, you just accept the terms and conditions on the login page.",
+        "However, because it is an open network, it is not encrypted.",
+        "You should strictly avoid logging into banking sites, entering sensitive passwords, or sending private data while on this network unless you are using a secure VPN.",
+        "If you need to do university work, always use Eduroam instead.",
+        "Ready for another question? Remember, you can choose any topic mentioned before."
       ],
       "options": ["another_question"],
       "next_stage" : "topic"
